@@ -1,0 +1,10 @@
+{
+ "toilet_kabin": 3,
+ "toilet_portable": 8,
+ "hidran": 7,
+ "tangki_air": 1,
+ "vakum_tinja": 4,
+ "truk_angkut": 5,
+ "septic_tank": 9,
+ "tenda": 10
+}

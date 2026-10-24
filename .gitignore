@@ -1,0 +1,12 @@
+# Rahasia
+.env
+.env.*
+!.env.example
+
+# Arsip peta besar (110 MB); simpan di luar git sampai diekstrak & dipilah
+Peta/
+
+# Lokal
+.claude/settings.local.json
+.DS_Store
+Thumbs.db

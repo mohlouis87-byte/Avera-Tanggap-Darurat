@@ -1,0 +1,2212 @@
+[
+ {
+  "unit_id": "pusat",
+  "depo_id": "d-pusat",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 21,
+  "stok": 33,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "Kab. Bogor"
+   },
+   {
+    "jumlah": 5,
+    "tujuan": "Prov. NTT"
+   },
+   {
+    "jumlah": 6,
+    "tujuan": "Balai PBPK Aceh"
+   },
+   {
+    "jumlah": 8,
+    "tujuan": "Balai PBPK Sumut"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "-1 unit ke Kab. Bogor\n-5 unit ke Prov. NTT\n-6 unit ke Balai PBPK Aceh\n-8 unit ke Balai PBPK Sumut",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "pusat",
+  "depo_id": "d-pusat",
+  "jenis_id": 2,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 4,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "Balai PBPK Jakarta Metro"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Balai PBPK Aceh"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "-1 unit ke Balai PBPK Jakarta Metro\n- 1 unit ke Balai PBPK Aceh",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "pusat",
+  "depo_id": "d-pusat",
+  "jenis_id": 4,
+  "dipinjam_menurut_pdf": 3,
+  "stok": 8,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "Balai PBPK Kaltim"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Balai PBPK NTT"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 1 unit ke Balai PBPK Kaltim\n- 1 unit ke Balai PBPK NTT",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "pusat",
+  "depo_id": "d-pusat",
+  "jenis_id": 5,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 15,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "Balai PBPK Lampung"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Balai PBPK Aceh"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 1 unit ke Balai PBPK Lampung\n- 1 unit ke Balai PBPK Aceh",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "pusat",
+  "depo_id": "d-pusat",
+  "jenis_id": 6,
+  "dipinjam_menurut_pdf": 5,
+  "stok": 6,
+  "rincian_terbaca": [
+   {
+    "jumlah": 3,
+    "tujuan": "Balai PBPK Aceh"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Balai PBPK Banten"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Pemda Kabupaten Bogor"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "-3 unit ke Balai PBPK Aceh\n-1 unit ke Balai PBPK Banten\n-1 unit ke Pemda Kabupaten Bogor",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "pusat",
+  "depo_id": "d-pusat",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 62,
+  "stok": 383,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "PemdaKab Karawang"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Kab Karawang (Ds Tj. Mekar)"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Kab Karawang (Ds Sukamakmur)"
+   },
+   {
+    "jumlah": 40,
+    "tujuan": "Balai PBPK Jateng"
+   },
+   {
+    "jumlah": 5,
+    "tujuan": "Balai PBPK Jakmet"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 2 unit ke PemdaKab Karawang\n- 1 unit ke Kab Karawang (Ds Tj. Mekar)\n- 1 unit ke Kab Karawang (Ds Sukamakmur)\n- 40 unit ke Balai PBPK Jateng\n- 5 unit ke Balai PBPK Jakmet",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "pusat",
+  "depo_id": "d-pusat",
+  "jenis_id": 8,
+  "dipinjam_menurut_pdf": 55,
+  "stok": 109,
+  "rincian_terbaca": [
+   {
+    "jumlah": 17,
+    "tujuan": "Balai PBPK Aceh & Sumut"
+   },
+   {
+    "jumlah": 14,
+    "tujuan": "Balai PBPK Aceh & Sumut"
+   },
+   {
+    "jumlah": 20,
+    "tujuan": "Balai PBPK Aceh & Sumut"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "Ds Tj.Mekar"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "Ds Sukamekar"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 17 unit ke Balai PBPK Aceh & Sumut\n- 14 unit ke Balai PBPK Aceh & Sumut\n- 20 unit ke Balai PBPK Aceh & Sumut\n- 2 unit ke Ds Tj.Mekar\n- 2 unit ke Ds Sukamekar",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "pusat",
+  "depo_id": "d-pusat",
+  "jenis_id": 9,
+  "dipinjam_menurut_pdf": 2,
+  "stok": 45,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "Kab Karawang (Ds Tj. Mekar)"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Kab Karawang (Ds Sukamakmur)"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 1 unit ke Kab Karawang (Ds Tj. Mekar)\n- 1 unit ke Kab Karawang (Ds Sukamakmur)",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "pusat",
+  "depo_id": "d-pusat",
+  "jenis_id": 10,
+  "dipinjam_menurut_pdf": 8,
+  "stok": 61,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "Balai PBPK Aceh"
+   },
+   {
+    "jumlah": 6,
+    "tujuan": "Balai PBPK Sumut"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 2 unit ke Balai PBPK Aceh\n- 6 unit ke Balai PBPK Sumut",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "pusat",
+  "depo_id": "d-pusat",
+  "jenis_id": 11,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 23,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "Kantor TDP Pejompongan"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 1 unit ke Kantor TDP Pejompongan",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "pusat",
+  "depo_id": "d-pusat",
+  "jenis_id": 12,
+  "dipinjam_menurut_pdf": 8,
+  "stok": 17,
+  "rincian_terbaca": [
+   {
+    "jumlah": 8,
+    "tujuan": "Balai PBPK Aceh"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 8 unit ke Balai PBPK Aceh",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "pusat",
+  "depo_id": "d-pusat",
+  "jenis_id": 13,
+  "dipinjam_menurut_pdf": 3,
+  "stok": 5,
+  "rincian_terbaca": [
+   {
+    "jumlah": 3,
+    "tujuan": "Balai PBPK Aceh"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 3 unit ke Balai PBPK Aceh",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "pusat",
+  "depo_id": "d-pusat",
+  "jenis_id": 14,
+  "dipinjam_menurut_pdf": 2,
+  "stok": 9,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "Balai PBPK Sumbar"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Balai PBPK Sumut"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 1 unit ke Balai PBPK Sumbar\n- 1 unit ke Balai PBPK Sumut",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "pusat",
+  "depo_id": "d-pusat",
+  "jenis_id": 15,
+  "dipinjam_menurut_pdf": 33,
+  "stok": 306,
+  "rincian_terbaca": [
+   {
+    "jumlah": 3,
+    "tujuan": "Kantor Pattimura"
+   },
+   {
+    "jumlah": 10,
+    "tujuan": "Balai PBPK Aceh"
+   },
+   {
+    "jumlah": 10,
+    "tujuan": "Balai PBPK SUmut"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 3 unit Kantor Pattimura\n- 10 unit Balai PBPK Aceh\n- 10 unit Balai PBPK SUmut",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "aceh",
+  "depo_id": "d-aceh",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 2,
+  "stok": 6,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "Kab. Pidie Jaya"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "2 unit Kab. Pidie Jaya",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "aceh",
+  "depo_id": "d-aceh",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 77,
+  "stok": 3,
+  "rincian_terbaca": [],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 10 Kab Pidie Jaya\n- 9 Sekda Aceh Tengah\n- 3 Kab Bireun\n- 44 Kab Aceh Tamiang\n- 6 Kota Langsa",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "aceh",
+  "depo_id": "d-aceh",
+  "jenis_id": 8,
+  "dipinjam_menurut_pdf": 50,
+  "stok": 7,
+  "rincian_terbaca": [],
+  "jumlah_cocok": false,
+  "keterangan_asli": "-- 8 Kab Gayo Lues\n- 22 Kab Aceh Tamiang\n- 11 Kab Bener Meriah\n- 4 Kab Aceh Timur\n- 4 Aceh Utara\n- 1 Aceh Besar",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "aceh",
+  "depo_id": "d-aceh",
+  "jenis_id": 9,
+  "dipinjam_menurut_pdf": 22,
+  "stok": 3,
+  "rincian_terbaca": [],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 5 Kab Gayo Lues\n- 9 Kab Aceh Tamiang\n- 3 Kab Bener Meriah\n- 2 Kab Aceh Utara\n- 2 Kab Aceh Timur",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "sumut",
+  "depo_id": "d-sumut",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 3,
+  "stok": 10,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "Kab. Langkat"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Kab. TapanuliTengah"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Kota Sibolga"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 1 unit ke Kab. Langkat\n- 1 unit ke Kab. TapanuliTengah\n- 1 unit ke Kota Sibolga",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "sumut",
+  "depo_id": "d-sumut",
+  "jenis_id": 8,
+  "dipinjam_menurut_pdf": 17,
+  "stok": 19,
+  "rincian_terbaca": [
+   {
+    "jumlah": 6,
+    "tujuan": "Kab. Tapanuli"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "Kota Sibolga"
+   },
+   {
+    "jumlah": 8,
+    "tujuan": "Aceh"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Kota Tapanuli"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 6 Unit ke Kab. Tapanuli\nTengah\n- 2 Unit ke Kota Sibolga\n- 8 Unit ke Aceh\n- 1 Unit ke Kota Tapanuli\nSelatan",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "sumut",
+  "depo_id": "d-sumut",
+  "jenis_id": 9,
+  "dipinjam_menurut_pdf": 23,
+  "stok": 7,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "Kab. Tapanuli"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Kota Sibolga"
+   },
+   {
+    "jumlah": 20,
+    "tujuan": "Aceh"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Kota Tapanuli"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 1 Unit ke Kab. Tapanuli\nTengah\n- 1 Unit ke Kota Sibolga\n- 20 Unit ke Aceh\n- 1 Unit ke Kota Tapanuli",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "sumut",
+  "depo_id": "d-sumut",
+  "jenis_id": 11,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 10,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "Balai PBPK Aceh"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 1 unit ke Balai PBPK Aceh",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "sumbar",
+  "depo_id": "d-sumbar",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 56,
+  "stok": 110,
+  "rincian_terbaca": [
+   {
+    "jumlah": 15,
+    "tujuan": "PDAM Kota Solok"
+   },
+   {
+    "jumlah": 15,
+    "tujuan": "PDAM Kab. Padang"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "lokasi bencana banjirKota"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "-15 unit di PDAM Kota Solok\n-15 unit di PDAM Kab. Padang\nPariaman\n-1 unit lokasi bencana banjirKota\nPadang",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "sumbar",
+  "depo_id": "d-sumbar",
+  "jenis_id": 8,
+  "dipinjam_menurut_pdf": 7,
+  "stok": 9,
+  "rincian_terbaca": [
+   {
+    "jumlah": 15,
+    "tujuan": "BPBPK Riau"
+   },
+   {
+    "jumlah": 7,
+    "tujuan": "sekolah rakyat Kab."
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "-15 unit BPBPK Riau\n7 unit di sekolah rakyat Kab.\nDhamasraya",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "sumbar",
+  "depo_id": "d-sumbar",
+  "jenis_id": 9,
+  "dipinjam_menurut_pdf": 7,
+  "stok": 12,
+  "rincian_terbaca": [
+   {
+    "jumlah": 7,
+    "tujuan": "sekolah rakyat Kab."
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "7 unit di sekolah rakyat Kab.\nDhamasraya",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "sumbar",
+  "depo_id": "d-sumbar",
+  "jenis_id": 10,
+  "dipinjam_menurut_pdf": 5,
+  "stok": 7,
+  "rincian_terbaca": [
+   {
+    "jumlah": 5,
+    "tujuan": "sekolah rakyat Kab."
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "5 unit di sekolah rakyat Kab.\nDhamasraya",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "sumbar",
+  "depo_id": "d-sumbar",
+  "jenis_id": 11,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 6,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "BPBPK Riau"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "1 unit BPBPK Riau",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "riau",
+  "depo_id": "d-riau",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 4,
+  "stok": 25,
+  "rincian_terbaca": [
+   {
+    "jumlah": 15,
+    "tujuan": "pinjam dari BPBPK"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "tempatkanutk"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "tempatkanutk"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 15 unit pinjam dari BPBPK\nProvinsiSumateraBarat\n- 2 unit ditempatkanutk\npenanganan el nino kelurahan\nBencah Lesung, Kota Pekanbaru\n- 2 unit ditempatkanutk\npenanganan el nino di Kabupaten",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "riau",
+  "depo_id": "d-riau",
+  "jenis_id": 8,
+  "dipinjam_menurut_pdf": 2,
+  "stok": 7,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "Serah TerimaKab Gayo"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "IndragiriHulu\n-2 unit Serah TerimaKab Gayo\nLues Aceh",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "kepri",
+  "depo_id": "d-kepri",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 5,
+  "stok": 6,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "kantor BPBPK Kepri"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "PemdaKab. Bintan"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "PemdaKab. Karimun"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "PemdaKab. Lingga"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "PemdaKab. Kep."
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 1 unit di kantor BPBPK Kepri\n- 1 unit ke PemdaKab. Bintan\n- 1 unit ke PemdaKab. Karimun\n- 1 unit ke PemdaKab. Lingga\n- 1 unit ke PemdaKab. Kep.\nAnambas",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "kepri",
+  "depo_id": "d-kepri",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 22,
+  "stok": 30,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "kantor Satker PS Kepri"
+   },
+   {
+    "jumlah": 4,
+    "tujuan": "lokasi suplai air di Kota"
+   },
+   {
+    "jumlah": 5,
+    "tujuan": "PemdaKab. Lingga"
+   },
+   {
+    "jumlah": 5,
+    "tujuan": "PemdaKab. Kep."
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 1 unit ke kantor Satker PS Kepri\n- 4 unit ke lokasi suplai air di Kota\nTanjungpinang\n- 5 unit ke PemdaKab. Lingga\n- 5 unit ke PemdaKab. Kep.\nAnambas",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "kepri",
+  "depo_id": "d-kepri",
+  "jenis_id": 10,
+  "dipinjam_menurut_pdf": 2,
+  "stok": 10,
+  "rincian_terbaca": [
+   {
+    "jumlah": 8,
+    "tujuan": "kantor BPBPK Kepri"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "PemdaKab. Bintan"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 8 unit di kantor BPBPK Kepri\n- 2 unit ke PemdaKab. Bintan",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "jambi",
+  "depo_id": "d-jambi",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 4,
+  "stok": 9,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "Kabupaten Kerinci"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "Kota Sungai Penuh"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 2 unit Kabupaten Kerinci\n- 2 unit Kota Sungai Penuh",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "jambi",
+  "depo_id": "d-jambi",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 6,
+  "stok": 39,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "Batang Hari"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "Kabupaten Kerinci"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "Bagan Pete"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 2 Unit Batang Hari\n- 2 Unit Kabupaten Kerinci -\n2 Unit Bagan Pete-",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "sumsel",
+  "depo_id": "d-sumsel",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 3,
+  "stok": 6,
+  "rincian_terbaca": [
+   {
+    "jumlah": 3,
+    "tujuan": "Depo Balai (2 unit"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Rusak Berat)"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "pinjampakai Pemkab"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "pinjampakai Pemkot"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "pinjampakai Pemkab"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 3 Unit di Depo Balai (2 unit\nkondisi baik, 1 unit Rusak Berat)\n- 1 Unit di pinjampakai Pemkab\nOKI\n- 1 Unit di pinjampakai Pemkot\nPrabumulih\n- 1 Unit di pinjampakai Pemkab",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "babel",
+  "depo_id": "d-babel",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 4,
+  "stok": 6,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "BPJN Babel"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "BWSBabel"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "BPBD Bangka Barat"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 1 Unit di BPJN Babel\n- 2 Unit di BWSBabel\n- 1 Unit di BPBD Bangka Barat",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "babel",
+  "depo_id": "d-babel",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 13,
+  "stok": 30,
+  "rincian_terbaca": [
+   {
+    "jumlah": 3,
+    "tujuan": "DPUPR Bangka"
+   },
+   {
+    "jumlah": 10,
+    "tujuan": "BWS Babel"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 3 Unit di DPUPR Bangka\nTengah\n- 10 Unit di BWS Babel",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "babel",
+  "depo_id": "d-babel",
+  "jenis_id": 8,
+  "dipinjam_menurut_pdf": 2,
+  "stok": 8,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "DPUPR Bangka"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 2 Unit di DPUPR Bangka\nTengah",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "lampung",
+  "depo_id": "d-lampung",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 7,
+  "stok": 8,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "pinjam BBWSMesuji"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "pinjam Pemda Mesuji"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "pinjam Perumdam"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "pinjam Perumdam"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "-1 Unit dipinjam BBWSMesuji\nSekampung\n-2 Unit dipinjam Pemda Mesuji\n-2 Unit dipinjam Perumdam\nLampungSelatan\n-1 Unit dipinjam Perumdam\nPesawaran",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "lampung",
+  "depo_id": "d-lampung",
+  "jenis_id": 4,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 2,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "pinjamPemkotMetro"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "-1 Unit dipinjamPemkotMetro",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "lampung",
+  "depo_id": "d-lampung",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 8,
+  "stok": 26,
+  "rincian_terbaca": [
+   {
+    "jumlah": 8,
+    "tujuan": "pinjam Pemda Mesuji"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "-8 Unit dipinjam Pemda Mesuji",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "banten",
+  "depo_id": "d-banten",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 2,
+  "stok": 7,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "Balai BWSC3 Posko"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 2 Unit di Balai BWSC3 Posko\nPenanganan Kekeringan",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "banten",
+  "depo_id": "d-banten",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 14,
+  "stok": 28,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "BPBD Kabupaten"
+   },
+   {
+    "jumlah": 6,
+    "tujuan": "BPBD Kota Serang"
+   },
+   {
+    "jumlah": 6,
+    "tujuan": "Prasarana Strategis"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 2 unit ke BPBD Kabupaten\nLebak\n- 6 unit ke BPBD Kota Serang\n- 6 unit ke Prasarana Strategis\nBanten / Sekolah Rakyat",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "banten",
+  "depo_id": "d-banten",
+  "jenis_id": 8,
+  "dipinjam_menurut_pdf": 6,
+  "stok": 16,
+  "rincian_terbaca": [
+   {
+    "jumlah": 6,
+    "tujuan": "Prasarana Strategis"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 6 unit ke Prasarana Strategis\nBanten / Sekolah Rakyat",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "jateng",
+  "depo_id": "d-jateng",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 13,
+  "stok": 16,
+  "rincian_terbaca": [
+   {
+    "jumlah": 13,
+    "tujuan": "pinjam pakai untuk"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "-13 unit dipinjam pakai untuk\nkekeringan di wilayah kerja\nbeberapa BPBD Kabupaten di\nProvinsiJateng",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "jateng",
+  "depo_id": "d-jateng",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 32,
+  "stok": 105,
+  "rincian_terbaca": [
+   {
+    "jumlah": 9,
+    "tujuan": "pinjampakai BPBD untuk"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "untuk bencana longsor di\nKabupaten Cilacap, 9 unit\ndipinjampakai BPBD untuk\nbencana longsor di Kabupaten\nBanjarnegara",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "jateng",
+  "depo_id": "d-jateng",
+  "jenis_id": 8,
+  "dipinjam_menurut_pdf": 2,
+  "stok": 46,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "Dipinjam pakai BPBD"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 2 unit Dipinjam pakai BPBD\nuntuk bencana longsor di\nKabupaten Cilacap",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "diy",
+  "depo_id": "d-diy",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 3,
+  "stok": 7,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "pinjampakai untuk"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "pinjampakai"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 2 Unit dipinjampakai untuk\nSekolah Rakyat di Kabupaten\nKulonprogo - 1 Unit dipinjampakai\nke BPBD Kab. Sleman",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "diy",
+  "depo_id": "d-diy",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 113,
+  "stok": 130,
+  "rincian_terbaca": [
+   {
+    "jumlah": 69,
+    "tujuan": "pinjampakai kan ke"
+   },
+   {
+    "jumlah": 44,
+    "tujuan": "pinjampakaikan ke"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 69 Unit dipinjampakai kan ke\nKab. Gunungkidul\n- 44 Unit dipinjampakaikan ke\nKab. Bantul",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "jatim",
+  "depo_id": "d-jatim",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 15,
+  "stok": 20,
+  "rincian_terbaca": [
+   {
+    "jumlah": 6,
+    "tujuan": "utk Penanganan Kekeringan di"
+   },
+   {
+    "jumlah": 4,
+    "tujuan": "utk Penanganan Kekeringan di"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "utk Penanganan Kekeringan di"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "utk Penanganan Kekeringan di"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 6 unit utk Penanganan Kekeringan di\nWilayahBBWS Brantas\n- 4 unit utk Penanganan Kekeringan di\nWilayahBengawan Solo\n- 1 unit utk Penanganan Kekeringan di\nkab. Mojokerto\n- 1 unit utk Penanganan Kekeringan di\nkab. Pamekasan",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "jatim",
+  "depo_id": "d-jatim",
+  "jenis_id": 5,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 4,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "Dumptruck"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "fuso"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Dump Truck untuk"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 2 unit Dumptruck\n- 1 unit fuso\nketerangan : 1 Unit Dump Truck untuk\nPenanganan GempaBumi NTT",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "jatim",
+  "depo_id": "d-jatim",
+  "jenis_id": 6,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 3,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "ipa kapasaitas 1,5 ltr/detik"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "ipa kapasitas 0,5 ltr/detik"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "ipa kapasitas 1 ltr/detik"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "ipa kapasaitas 1,5"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 1 Unit ipa kapasaitas 1,5 ltr/detik\n- 1 unit ipa kapasitas 0,5 ltr/detik\n- 1 unit ipa kapasitas 1 ltr/detik\nKeterangan : 1 Unit ipa kapasaitas 1,5\nltr/detikuntuk Penanganan Gempa",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "jatim",
+  "depo_id": "d-jatim",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 50,
+  "stok": 211,
+  "rincian_terbaca": [
+   {
+    "jumlah": 50,
+    "tujuan": "untuk penanganan Gempa"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "Bumi NTT\n- 50 Unit untuk penanganan Gempa\nBumi NTT",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "jatim",
+  "depo_id": "d-jatim",
+  "jenis_id": 8,
+  "dipinjam_menurut_pdf": 13,
+  "stok": 56,
+  "rincian_terbaca": [
+   {
+    "jumlah": 10,
+    "tujuan": "untuk penanganan Gempa"
+   },
+   {
+    "jumlah": 3,
+    "tujuan": "penanganan bencana erupsi"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 10 Unit untuk penanganan Gempa\nBumi NTT\n- 3 unit penanganan bencana erupsi\nsemeru kab. Lumajang",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "kalbar",
+  "depo_id": "d-kalbar",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 3,
+  "stok": 5,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "Pinjam Pakai ke"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Pinjam Pakai ke Dinas"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Pinjam Pakai ke BPBD"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "-1 Unit - Pinjam Pakai ke\nPerumdamTirtaMelawi (\nKabupaten Melawi )\n-1 Unit - Pinjam Pakai ke Dinas\nPUPR Kabupaten Kayong Utara\n-1 Unit - Pinjam Pakai ke BPBD\nKabupaten Kubu Raya",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "kalbar",
+  "depo_id": "d-kalbar",
+  "jenis_id": 6,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 1,
+  "rincian_terbaca": [
+   {
+    "jumlah": 3,
+    "tujuan": "PMI Kalbar"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "-1 di Pinjamkanoleh BPBPK\nKalsel untuk BPBPK Kalbar\n-3 Unit di PMI Kalbar",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "kalbar",
+  "depo_id": "d-kalbar",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 45,
+  "stok": 47,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "Dinas PUPR Kota"
+   },
+   {
+    "jumlah": 29,
+    "tujuan": "Dinas PU Kubu Raya"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "Kantor BPBPK Kalbar"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "Parit Baru"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "Danau Hoce"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "-2 Unit di Dinas PUPR Kota\nPontianak\n-29 Unit Dinas PU Kubu Raya\n-2 Unit di Kantor BPBPK Kalbar\n-2 Unit di Parit Baru\n-2 Unit di Danau Hoce",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "kalteng",
+  "depo_id": "d-kalteng",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 6,
+  "stok": 8,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "PerumdamKab. Barito"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "PerumdamKab."
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "PerumdamKab."
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "BWSKalimantanII"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "DPUPR Provinsi"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 1 Unit di PerumdamKab. Barito\nTimur\n- 1 Unit di PerumdamKab.\nGunung Mas\n- 1 Unit di PerumdamKab.\nKapuas\n- 2 Unit di BWSKalimantanII\n- 1 Unit di DPUPR Provinsi",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "kalteng",
+  "depo_id": "d-kalteng",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 18,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "Baik di DPUPR Provinsi"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Rusak Berat"
+   },
+   {
+    "jumlah": 12,
+    "tujuan": "serah terimake BPBPK"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 1 Unit Baik di DPUPR Provinsi\nKalteng\n- 1 Unit Rusak Berat\n- 12 Unit serah terimake BPBPK\nKaltim(Juni 2026)",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "kalsel",
+  "depo_id": "d-kalsel",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 3,
+  "stok": 8,
+  "rincian_terbaca": [
+   {
+    "jumlah": 3,
+    "tujuan": "BPBD Provinsi Kalsel"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 3 Unit di BPBD Provinsi Kalsel",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "kalsel",
+  "depo_id": "d-kalsel",
+  "jenis_id": 6,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 1,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "BPBPK Kalbar"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "Bocor Rusak Berat"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 1 Unit di BPBPK Kalbar\n- 2 Unit Bocor Rusak Berat",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "kalsel",
+  "depo_id": "d-kalsel",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 17,
+  "stok": 45,
+  "rincian_terbaca": [
+   {
+    "jumlah": 5,
+    "tujuan": "Hidran UmumKap. 2200"
+   },
+   {
+    "jumlah": 10,
+    "tujuan": "BPBD Kab. Banjar"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "Hidran UmumKap. 1000"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 5 Unit Hidran UmumKap. 2200\nLiter di BPBD Prov. Kalsel\n- 10 Unit BPBD Kab. Banjar\nPenanganan Kekeringan\n- 2 Unit Hidran UmumKap. 1000\nLiter Posko BWSKalimantanIII",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "kalsel",
+  "depo_id": "d-kalsel",
+  "jenis_id": 8,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 7,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "Rusak Berat Lantai Toilet"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Posko BWSKalimantan"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "Penanganan Karhutla\n- 1 Unit Rusak Berat Lantai Toilet\nJebol\n- 1 Unit di Posko BWSKalimantan\nIII Penanganan Karhutla",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "kaltim",
+  "depo_id": "d-kaltim",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 4,
+  "stok": 9,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "PerumdaTirtaManuntung"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "BWSKalimantanIV"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "PemdaKutai Barat"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "1 Unit - PerumdaTirtaManuntung\nBalikpapan\n2 Unit - BWSKalimantanIV\nSamarinda\n1 Unit - PemdaKutai Barat",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "kaltim",
+  "depo_id": "d-kaltim",
+  "jenis_id": 6,
+  "dipinjam_menurut_pdf": 4,
+  "stok": 5,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "BPBPK Aceh"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "PerumdaTirtaMahakam"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "Balikpapan\n2 Unit - BPBPK Aceh\n1 Unit - PerumdaTirtaMahakam\nKutai Kartanegara",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "kaltim",
+  "depo_id": "d-kaltim",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 10,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "KemenHub. TerminalBus"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "1 Unit - KemenHub. TerminalBus\nSamarindaSeberang",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "kaltim",
+  "depo_id": "d-kaltim",
+  "jenis_id": 8,
+  "dipinjam_menurut_pdf": 2,
+  "stok": 30,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "KemenHub. TerminalBus"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "2 Unit - KemenHub. TerminalBus\nSamarindaSeberang",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "kaltim",
+  "depo_id": "d-kaltim",
+  "jenis_id": 15,
+  "dipinjam_menurut_pdf": 10,
+  "stok": 20,
+  "rincian_terbaca": [],
+  "jumlah_cocok": false,
+  "keterangan_asli": null,
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "kaltara",
+  "depo_id": "d-kaltara",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 2,
+  "stok": 6,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "BWSKalimantanV"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 2 Unit ke BWSKalimantanV\nTanjungSelor (untuk wilayah Kab.\nBerau)",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "kaltara",
+  "depo_id": "d-kaltara",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 4,
+  "stok": 39,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "BPBD Kota Tarakan"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "BPBD Kab. Nunukan"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Dinas PU Kab. Tana"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 2 Unit ke BPBD Kota Tarakan\n- 1 Unit ke BPBD Kab. Nunukan\n- 1 Unit ke Dinas PU Kab. Tana\nTidung",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "kaltara",
+  "depo_id": "d-kaltara",
+  "jenis_id": 8,
+  "dipinjam_menurut_pdf": 3,
+  "stok": 8,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "BPBD Kota Tarakan"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "BPBD Kab. Nunukan"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 2 Unit ke BPBD Kota Tarakan\n- 1 Unit ke BPBD Kab. Nunukan",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "bali",
+  "depo_id": "d-bali",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 6,
+  "stok": 8,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "Kab. Klungkung"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Kab. Buleleng"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "BPBPK NTT"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "SR Kab. Karangasem"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "-2 unit ke Kab. Klungkung\n-1 unit ke Kab. Buleleng\n-2 unit ke BPBPK NTT\n-1 unit ke SR Kab. Karangasem",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "bali",
+  "depo_id": "d-bali",
+  "jenis_id": 5,
+  "dipinjam_menurut_pdf": 4,
+  "stok": 5,
+  "rincian_terbaca": [
+   {
+    "jumlah": 3,
+    "tujuan": "Kab. Karangasem"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Kab. Buleleng"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "-3 unit ke Kab. Karangasem\n-1 unit ke Kab. Buleleng",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "bali",
+  "depo_id": "d-bali",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 19,
+  "stok": 35,
+  "rincian_terbaca": [
+   {
+    "jumlah": 12,
+    "tujuan": "Kab. Jembrana"
+   },
+   {
+    "jumlah": 5,
+    "tujuan": "Kab. Buleleng"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "kantor BPBPK Bali"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "-12 unit ke Kab. Jembrana\n-5 unit ke Kab. Buleleng\n-2 unit ke kantor BPBPK Bali",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "ntb",
+  "depo_id": "d-ntb",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 4,
+  "stok": 10,
+  "rincian_terbaca": [
+   {
+    "jumlah": 4,
+    "tujuan": "Balai PBPK NTT"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 4 Unit ke Balai PBPK NTT",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "ntb",
+  "depo_id": "d-ntb",
+  "jenis_id": 4,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 2,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "Balai PBPK NTT"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 1 Unit ke Balai PBPK NTT",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "ntb",
+  "depo_id": "d-ntb",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 11,
+  "stok": 39,
+  "rincian_terbaca": [
+   {
+    "jumlah": 5,
+    "tujuan": "Balai PBPK NTT"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "SR Kab. LombokUtara"
+   },
+   {
+    "jumlah": 5,
+    "tujuan": "BPBD Kab. Sumbawa"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 5 Unit ke Balai PBPK NTT\n- 1 Unit ke SR Kab. LombokUtara\n- 5 Unit ke BPBD Kab. Sumbawa\nBarat",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "ntb",
+  "depo_id": "d-ntb",
+  "jenis_id": 8,
+  "dipinjam_menurut_pdf": 2,
+  "stok": 14,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "Balai PBPK NTT"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 2 Unit ke Balai PBPK NTT",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "ntb",
+  "depo_id": "d-ntb",
+  "jenis_id": 9,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 10,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "Balai PBPK NTT"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 1 Unit ke Balai PBPK NTT",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "ntb",
+  "depo_id": "d-ntb",
+  "jenis_id": 10,
+  "dipinjam_menurut_pdf": 3,
+  "stok": 11,
+  "rincian_terbaca": [
+   {
+    "jumlah": 3,
+    "tujuan": "SR Kab. LombokUtara"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 3 Unit ke SR Kab. LombokUtara",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "ntt",
+  "depo_id": "d-ntt",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 8,
+  "stok": 12,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "lokasi Bencana Gempa"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "dan"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "."
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "lokasi Bencana Erupsi"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "."
+   },
+   {
+    "jumlah": 5,
+    "tujuan": "lokasi Bencana Gempa"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 2 Unit di lokasi Bencana Gempa\nBumi di Nagekeo 1 unit dan\nPemda Sikka 1 unit.\n- 1 Unit di lokasi Bencana Erupsi\nGunung Lewotobi Pengelola\nBPJN NTT 1 Unit.\n- 5 Unit di lokasi Bencana Gempa",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "ntt",
+  "depo_id": "d-ntt",
+  "jenis_id": 2,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 1,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "lokasi Bencana Gempa"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "Bumi Flores\n- 1 Unit di lokasi Bencana Gempa\nBumi FloresPengelola BPBPK\nNTT",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "ntt",
+  "depo_id": "d-ntt",
+  "jenis_id": 3,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 2,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "lokasi Bencana Gempa"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 1 Unit di lokasi Bencana Gempa\nBumi Flores Pengelola BPBPK\nNTT",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "ntt",
+  "depo_id": "d-ntt",
+  "jenis_id": 4,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 2,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "lokasi Bencana Gempa"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 1 Unit di lokasi Bencana Gempa\nBumi Flores Pengelola BPBPK\nNTT",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "ntt",
+  "depo_id": "d-ntt",
+  "jenis_id": 5,
+  "dipinjam_menurut_pdf": 1,
+  "stok": 1,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "lokasi Bencana Gempa"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 1 Unit di lokasi Bencana Gempa\nBumi Flores Pengelola BPBPK\nNTT",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "ntt",
+  "depo_id": "d-ntt",
+  "jenis_id": 10,
+  "dipinjam_menurut_pdf": 3,
+  "stok": 3,
+  "rincian_terbaca": [
+   {
+    "jumlah": 3,
+    "tujuan": "lokasi Bencana Gempa"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 3 Unit di lokasi Bencana Gempa\nBumi di Kab. Ende & Nagekeo",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "ntt",
+  "depo_id": "d-ntt",
+  "jenis_id": 15,
+  "dipinjam_menurut_pdf": 18,
+  "stok": 28,
+  "rincian_terbaca": [
+   {
+    "jumlah": 4,
+    "tujuan": "Kabupaten Manggarai, 10"
+   },
+   {
+    "jumlah": 4,
+    "tujuan": "Nagekeo"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- Di lokasi Bencana GempaBumi\ndi4 unit Kabupaten Manggarai, 10\nunit di Ende, & 4 unit di Nagekeo",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "sulut",
+  "depo_id": "d-sulut",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 6,
+  "stok": 12,
+  "rincian_terbaca": [
+   {
+    "jumlah": 6,
+    "tujuan": "pinjam-pakaikandi"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 6 unit dipinjam-pakaikandi\nBPBD dan DPUPR",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "sulut",
+  "depo_id": "d-sulut",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 15,
+  "stok": 35,
+  "rincian_terbaca": [
+   {
+    "jumlah": 1,
+    "tujuan": "BPBD Kota Bitung"
+   },
+   {
+    "jumlah": 4,
+    "tujuan": "Kota Komohon(Pinjam"
+   },
+   {
+    "jumlah": 6,
+    "tujuan": "Kab. Bolaang Mongondow"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "Kepulauan Sangihe (PinjamPakai\nPemda)\n- 1 Unit di BPBD Kota Bitung\n- 4 Unit Kota Komohon(Pinjam\nPakai Pemda)\n- 6 Unit Kab. Bolaang Mongondow",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "sulut",
+  "depo_id": "d-sulut",
+  "jenis_id": 10,
+  "dipinjam_menurut_pdf": 2,
+  "stok": 10,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "Dinas PUPRD Kab."
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 2 Unit di Dinas PUPRD Kab.\nKepulauan Sangihe (PinjamPakai\nPemda)",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "sulbar",
+  "depo_id": "d-sulbar",
+  "jenis_id": 8,
+  "dipinjam_menurut_pdf": 4,
+  "stok": 18,
+  "rincian_terbaca": [
+   {
+    "jumlah": 4,
+    "tujuan": "Alih Satatuskan"
+   },
+   {
+    "jumlah": 8,
+    "tujuan": "Rusak Berat."
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "-4 Unit di Alih Satatuskan\nPemakaianke Gorontalo,8 Unit\nRusak Berat.",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "sulsel",
+  "depo_id": "d-sulsel",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 4,
+  "stok": 14,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "Kab. Barru"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Kab. Maros"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Kab. Sinjai"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 2 Unit di Kab. Barru\n- 1 Unit di Kab. Maros\n- 1 Unit di Kab. Sinjai",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "gorontalo",
+  "depo_id": "d-gorontalo",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 2,
+  "stok": 9,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "MTA PinjamPakai di"
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "MTA Rusak Berat"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 2 Unit MTA PinjamPakai di\nBalai WilayahSungai Sulawesi II\n- 2 Unit MTA Rusak Berat",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "gorontalo",
+  "depo_id": "d-gorontalo",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 8,
+  "stok": 45,
+  "rincian_terbaca": [
+   {
+    "jumlah": 7,
+    "tujuan": "HU rusak berat pada saat"
+   },
+   {
+    "jumlah": 4,
+    "tujuan": "berada di Kec. Bone Pantai Kab."
+   },
+   {
+    "jumlah": 4,
+    "tujuan": "Berada Di"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "* 7 Unit HU rusak berat pada saat\ndipakai di lokasi bencana. * 4 unit\nberada di Kec. Bone Pantai Kab.\nBone Bolango. * 4 Unit Berada Di\nKec. TaluditiKab. Pohuwato",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "maluku",
+  "depo_id": "d-maluku",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 4,
+  "stok": 9,
+  "rincian_terbaca": [
+   {
+    "jumlah": 3,
+    "tujuan": "Pinjam Pakai dengan"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Pinjam Pakai dengan"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 3 unit Pinjam Pakai dengan\nBWSMaluku utntuk penenganan\nkekeringan\n- 1 unit Pinjam Pakai dengan\nBPBD Kabupaten Seram Bagian\nBarat untuk penenganan",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "maluku",
+  "depo_id": "d-maluku",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 7,
+  "stok": 37,
+  "rincian_terbaca": [
+   {
+    "jumlah": 3,
+    "tujuan": "hibahkan Pemda Kab."
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "bantuan Ketahanan Pangan\nNasional\n- 3 unit dihibahkan Pemda Kab.\nMaluku Tengah untuk bantuan\npengungsi Kariuw",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "maluku",
+  "depo_id": "d-maluku",
+  "jenis_id": 10,
+  "dipinjam_menurut_pdf": 4,
+  "stok": 32,
+  "rincian_terbaca": [],
+  "jumlah_cocok": false,
+  "keterangan_asli": "oleh BPBD Kab. Seram Bagian\nBarat dalam Penanganan\nBencana Banjir.",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "malut",
+  "depo_id": "d-malut",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 6,
+  "stok": 8,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "DamkarKab."
+   },
+   {
+    "jumlah": 2,
+    "tujuan": "PerumdamKab."
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "PerumdamKota. Tidore"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "Sekolah Rakyat"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 2 Unit di DamkarKab.\nHalmaheraUtara\n- 2 Unit di PerumdamKab.\nHalmaheraBarat\n- 1 Unit di PerumdamKota. Tidore\nKepulauan\n- 1 Unit di Sekolah Rakyat",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "papua",
+  "depo_id": "d-papua",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 6,
+  "stok": 68,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "Kota Jayapura (Pinjam"
+   },
+   {
+    "jumlah": 1,
+    "tujuan": "hidran kapasitas 1.000"
+   }
+  ],
+  "jumlah_cocok": false,
+  "keterangan_asli": "(PinjamPakai)\n- 2 unit di Kota Jayapura (Pinjam\nPakai)\n- 1 unit hidran kapasitas 1.000\nLiter rusak berat (Pecah dan",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ },
+ {
+  "unit_id": "papua",
+  "depo_id": "d-papua",
+  "jenis_id": 8,
+  "dipinjam_menurut_pdf": 4,
+  "stok": 18,
+  "rincian_terbaca": [
+   {
+    "jumlah": 4,
+    "tujuan": "Kabupaten Jayapura"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "pondasi HU patah)\n- 4 Unit di Kabupaten Jayapura\n(PinjamPakai)",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "pabar",
+  "depo_id": "d-pabar",
+  "jenis_id": 1,
+  "dipinjam_menurut_pdf": 2,
+  "stok": 6,
+  "rincian_terbaca": [
+   {
+    "jumlah": 2,
+    "tujuan": "Di ProvinsiPapua Barat"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 2 Unit Di ProvinsiPapua Barat\nDaya Kantor Perwakilan Satker\nPelaksanaan BPBPK Papua\nBarat,",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "pabar",
+  "depo_id": "d-pabar",
+  "jenis_id": 7,
+  "dipinjam_menurut_pdf": 15,
+  "stok": 30,
+  "rincian_terbaca": [
+   {
+    "jumlah": 10,
+    "tujuan": "Di Provinsi Papua Barat"
+   },
+   {
+    "jumlah": 5,
+    "tujuan": "Di"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 10 Unit Di Provinsi Papua Barat\nDaya ( Kota Sorong ) Kantor\nPerwakilan Satker Pelaksanaan\nBPBPK Papua Barat - 5 Unit Di\nKabupaten Teluk Wondama",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "pabar",
+  "depo_id": "d-pabar",
+  "jenis_id": 8,
+  "dipinjam_menurut_pdf": 3,
+  "stok": 7,
+  "rincian_terbaca": [
+   {
+    "jumlah": 3,
+    "tujuan": "Di Kabupaten Teluk"
+   }
+  ],
+  "jumlah_cocok": true,
+  "keterangan_asli": "- 3 Unit Di Kabupaten Teluk\nWondama",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": null
+ },
+ {
+  "unit_id": "pabar",
+  "depo_id": "d-pabar",
+  "jenis_id": 10,
+  "dipinjam_menurut_pdf": 2,
+  "stok": 10,
+  "rincian_terbaca": [],
+  "jumlah_cocok": false,
+  "keterangan_asli": "- 2 Buah Di Provinsi Papua Barat\nDaya ( Kota Sorong ) Kantor\nPerwakilan Satker Pelaksanaan\nBPBPK Papua Barat",
+  "status_awal": "perlu_dilengkapi",
+  "catatan": "Jumlah di keterangan tidak sama dengan angka pinjam-pakai PDF, perlu dicek balai"
+ }
+]

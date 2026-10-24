@@ -1,0 +1,32 @@
+[
+ {
+  "id": "mudik2026",
+  "nama": "Mudik Lebaran Idul Fitri 2026",
+  "jenis": "Mudik Lebaran",
+  "tahun": 2026,
+  "mulai": "2026-03-11",
+  "selesai": "2026-03-30",
+  "hariH": "2026-03-20",
+  "status": "Selesai",
+  "harianMulai": "2026-03-13",
+  "brief_unit": 129,
+  "brief_personil": 201,
+  "brief_pemanfaat": 28962,
+  "brief_provinsi": 25
+ },
+ {
+  "id": "nataru2627",
+  "nama": "Nataru 2026/2027",
+  "jenis": "Nataru",
+  "tahun": 2026,
+  "mulai": "2026-12-18",
+  "selesai": "2027-01-04",
+  "hariH": "2026-12-25",
+  "status": "Persiapan",
+  "harianMulai": "2026-12-18",
+  "brief_unit": null,
+  "brief_personil": null,
+  "brief_pemanfaat": null,
+  "brief_provinsi": null
+ }
+]

@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* Palet & gaya mengikuti prototipe Konsep 3.5 (referensi/prototipe/Konsep-3.5-prototipe.html) */
+:root {
+  --navy: #0f2a5f;
+  --navy-2: #173a7a;
+  --blue: #2f6fe4;
+  --blue-soft: #e8effd;
+  --orange: #f39c12;
+  --yellow-soft: #fff3d4;
+  --bg: #f1f3f7;
+  --card: #ffffff;
+  --line: #e3e7ef;
+  --fg: #1b2333;
+  --muted: #6b7487;
+  --ok: #1f9d55;
+  --mid: #f0a020;
+  --low: #d64545;
+  --na: #dde2ea;
+  --pill-kendaraan: #2f6fe4;
+  --pill-sanitasi: #c62828;
+  --pill-air: #0e8f8f;
+  --pill-hunian: #7b2f8f;
+  --hdr: 56px;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-blue: var(--blue);
+  --color-blue-soft: var(--blue-soft);
+  --color-orange: var(--orange);
+  --color-yellow-soft: var(--yellow-soft);
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-ok: var(--ok);
+  --color-mid: var(--mid);
+  --color-low: var(--low);
+  --color-na: var(--na);
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Judul panel dengan garis oranye pendek */
+.ttl {
+  position: relative;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  padding-bottom: 6px;
+}
+.ttl::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 26px;
+  height: 2px;
+  background: var(--orange);
+}
+
+.eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Tabel standar (CLAUDE.md "Aturan tampilan" no. 5) */
+.tabel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.tabel th,
+.tabel td {
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  text-align: left;
+}
+.tabel thead th {
+  background: var(--navy-2);
+  color: #fff;
+  font-weight: 600;
+}
+.tabel td.angka,
+.tabel th.angka {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.tabel tr.total td {
+  font-weight: 700;
+  background: #f6f8fb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

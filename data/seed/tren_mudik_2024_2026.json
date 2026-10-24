@@ -1,0 +1,32 @@
+[
+ {
+  "tahun": 2024,
+  "lokasi": 57,
+  "provinsi": 24,
+  "durasi": "23 hari (17 Mar – 18 Apr 2024)",
+  "pemanfaat": 25447,
+  "unit": 183,
+  "personil": 207,
+  "puncak": "H+3"
+ },
+ {
+  "tahun": 2025,
+  "lokasi": 48,
+  "provinsi": 26,
+  "durasi": "17 hari (23 Mar – 7 Apr 2025)",
+  "pemanfaat": 39214,
+  "unit": 157,
+  "personil": 185,
+  "puncak": "H+1"
+ },
+ {
+  "tahun": 2026,
+  "lokasi": 45,
+  "provinsi": 25,
+  "durasi": "20 hari (11 – 30 Mar 2026)",
+  "pemanfaat": 28962,
+  "unit": 129,
+  "personil": 201,
+  "puncak": "H+4"
+ }
+]

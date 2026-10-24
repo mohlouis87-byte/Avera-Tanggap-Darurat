@@ -1,0 +1,107 @@
+[
+ {
+  "id": 1,
+  "nama": "Mobil Tangki Air",
+  "kategori": "kendaraan",
+  "kategori_label": "Kendaraan",
+  "satuan": "unit"
+ },
+ {
+  "id": 2,
+  "nama": "Mobil Double Cabin",
+  "kategori": "kendaraan",
+  "kategori_label": "Kendaraan",
+  "satuan": "unit"
+ },
+ {
+  "id": 3,
+  "nama": "Mobil/Bus Toilet Kabin",
+  "kategori": "sanitasi",
+  "kategori_label": "Sanitasi",
+  "satuan": "unit"
+ },
+ {
+  "id": 4,
+  "nama": "Mobil Vakum Tinja",
+  "kategori": "sanitasi",
+  "kategori_label": "Sanitasi",
+  "satuan": "unit"
+ },
+ {
+  "id": 5,
+  "nama": "Truk Angkut/Dump Truck",
+  "kategori": "kendaraan",
+  "kategori_label": "Kendaraan",
+  "satuan": "unit"
+ },
+ {
+  "id": 6,
+  "nama": "IPA Mobile",
+  "kategori": "air",
+  "kategori_label": "Air Bersih",
+  "satuan": "unit"
+ },
+ {
+  "id": 7,
+  "nama": "Hidran Umum",
+  "kategori": "air",
+  "kategori_label": "Air Bersih",
+  "satuan": "unit"
+ },
+ {
+  "id": 8,
+  "nama": "WC Portable",
+  "kategori": "sanitasi",
+  "kategori_label": "Sanitasi",
+  "satuan": "unit"
+ },
+ {
+  "id": 9,
+  "nama": "Septic Tank",
+  "kategori": "sanitasi",
+  "kategori_label": "Sanitasi",
+  "satuan": "unit"
+ },
+ {
+  "id": 10,
+  "nama": "Tenda Hunian Darurat",
+  "kategori": "hunian",
+  "kategori_label": "Hunian & Logistik",
+  "satuan": "unit"
+ },
+ {
+  "id": 11,
+  "nama": "Generator Set",
+  "kategori": "hunian",
+  "kategori_label": "Hunian & Logistik",
+  "satuan": "unit"
+ },
+ {
+  "id": 12,
+  "nama": "SSWTP",
+  "kategori": "air",
+  "kategori_label": "Air Bersih",
+  "satuan": "unit"
+ },
+ {
+  "id": 13,
+  "nama": "SSWTP RO",
+  "kategori": "air",
+  "kategori_label": "Air Bersih",
+  "satuan": "unit"
+ },
+ {
+  "id": 14,
+  "nama": "Perahu Karet",
+  "kategori": "hunian",
+  "kategori_label": "Hunian & Logistik",
+  "satuan": "unit"
+ },
+ {
+  "id": 15,
+  "nama": "Velbed",
+  "kategori": "hunian",
+  "kategori_label": "Hunian & Logistik",
+  "satuan": "unit"
+ }
+]

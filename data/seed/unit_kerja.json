@@ -1,0 +1,284 @@
+[
+ {
+  "id": "pusat",
+  "nama": "Tanggap Darurat Pusat",
+  "tipe": "pusat",
+  "provinsi": []
+ },
+ {
+  "id": "aceh",
+  "nama": "BPBPK Aceh",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Aceh"
+  ]
+ },
+ {
+  "id": "sumut",
+  "nama": "BPBPK Sumatera Utara",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Sumatera Utara"
+  ]
+ },
+ {
+  "id": "sumbar",
+  "nama": "BPBPK Sumatera Barat",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Sumatera Barat"
+  ]
+ },
+ {
+  "id": "riau",
+  "nama": "BPBPK Riau",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Riau"
+  ]
+ },
+ {
+  "id": "kepri",
+  "nama": "BPBPK Kepulauan Riau",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Kepulauan Riau"
+  ]
+ },
+ {
+  "id": "jambi",
+  "nama": "BPBPK Jambi",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Jambi"
+  ]
+ },
+ {
+  "id": "sumsel",
+  "nama": "BPBPK Sumatera Selatan",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Sumatera Selatan"
+  ]
+ },
+ {
+  "id": "babel",
+  "nama": "BPBPK Kep. Bangka Belitung",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Kepulauan Bangka Belitung"
+  ]
+ },
+ {
+  "id": "bengkulu",
+  "nama": "BPBPK Bengkulu",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Bengkulu"
+  ]
+ },
+ {
+  "id": "lampung",
+  "nama": "BPBPK Lampung",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Lampung"
+  ]
+ },
+ {
+  "id": "banten",
+  "nama": "BPBPK Banten",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Banten"
+  ]
+ },
+ {
+  "id": "jabar",
+  "nama": "BPBPK Jawa Barat",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Jawa Barat"
+  ]
+ },
+ {
+  "id": "jakmet",
+  "nama": "BPBPK Jakarta Metropolitan",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "DKI Jakarta"
+  ]
+ },
+ {
+  "id": "jateng",
+  "nama": "BPBPK Jawa Tengah",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Jawa Tengah"
+  ]
+ },
+ {
+  "id": "diy",
+  "nama": "BPBPK D.I. Yogyakarta",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "DI Yogyakarta"
+  ]
+ },
+ {
+  "id": "jatim",
+  "nama": "BPBPK Jawa Timur",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Jawa Timur"
+  ]
+ },
+ {
+  "id": "kalbar",
+  "nama": "BPBPK Kalimantan Barat",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Kalimantan Barat"
+  ]
+ },
+ {
+  "id": "kalteng",
+  "nama": "BPBPK Kalimantan Tengah",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Kalimantan Tengah"
+  ]
+ },
+ {
+  "id": "kalsel",
+  "nama": "BPBPK Kalimantan Selatan",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Kalimantan Selatan"
+  ]
+ },
+ {
+  "id": "kaltim",
+  "nama": "BPBPK Kalimantan Timur",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Kalimantan Timur"
+  ]
+ },
+ {
+  "id": "kaltara",
+  "nama": "BPBPK Kalimantan Utara",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Kalimantan Utara"
+  ]
+ },
+ {
+  "id": "bali",
+  "nama": "BPBPK Bali",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Bali"
+  ]
+ },
+ {
+  "id": "ntb",
+  "nama": "BPBPK Nusa Tenggara Barat",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Nusa Tenggara Barat"
+  ]
+ },
+ {
+  "id": "ntt",
+  "nama": "BPBPK Nusa Tenggara Timur",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Nusa Tenggara Timur"
+  ]
+ },
+ {
+  "id": "sulut",
+  "nama": "BPBPK Sulawesi Utara",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Sulawesi Utara"
+  ]
+ },
+ {
+  "id": "sulteng",
+  "nama": "BPBPK Sulawesi Tengah",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Sulawesi Tengah"
+  ]
+ },
+ {
+  "id": "sultra",
+  "nama": "BPBPK Sulawesi Tenggara",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Sulawesi Tenggara"
+  ]
+ },
+ {
+  "id": "sulbar",
+  "nama": "BPBPK Sulawesi Barat",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Sulawesi Barat"
+  ]
+ },
+ {
+  "id": "sulsel",
+  "nama": "BPBPK Sulawesi Selatan",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Sulawesi Selatan"
+  ]
+ },
+ {
+  "id": "gorontalo",
+  "nama": "BPBPK Gorontalo",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Gorontalo"
+  ]
+ },
+ {
+  "id": "maluku",
+  "nama": "BPBPK Maluku",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Maluku"
+  ]
+ },
+ {
+  "id": "malut",
+  "nama": "BPBPK Maluku Utara",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Maluku Utara"
+  ]
+ },
+ {
+  "id": "papua",
+  "nama": "BPBPK Papua",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Papua",
+   "Papua Pegunungan",
+   "Papua Tengah",
+   "Papua Selatan"
+  ]
+ },
+ {
+  "id": "pabar",
+  "nama": "BPBPK Papua Barat",
+  "tipe": "bpbpk",
+  "provinsi": [
+   "Papua Barat",
+   "Papua Barat Daya"
+  ]
+ }
+]

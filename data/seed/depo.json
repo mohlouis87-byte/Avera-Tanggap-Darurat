@@ -1,0 +1,317 @@
+[
+ {
+  "id": "d-pusat",
+  "unit_id": "pusat",
+  "nama": "Depo Pusat Bekasi",
+  "lat": -6.2383,
+  "lng": 106.9756,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-aceh",
+  "unit_id": "aceh",
+  "nama": "Depo BPBPK Aceh",
+  "lat": 5.5483,
+  "lng": 95.3238,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-sumut",
+  "unit_id": "sumut",
+  "nama": "Depo BPBPK Sumatera Utara",
+  "lat": 3.5952,
+  "lng": 98.6722,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-sumbar",
+  "unit_id": "sumbar",
+  "nama": "Depo BPBPK Sumatera Barat",
+  "lat": -0.9471,
+  "lng": 100.4172,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-riau",
+  "unit_id": "riau",
+  "nama": "Depo BPBPK Riau",
+  "lat": 0.5071,
+  "lng": 101.4478,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-kepri",
+  "unit_id": "kepri",
+  "nama": "Depo BPBPK Kepulauan Riau",
+  "lat": 0.9186,
+  "lng": 104.4665,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-jambi",
+  "unit_id": "jambi",
+  "nama": "Depo BPBPK Jambi",
+  "lat": -1.6101,
+  "lng": 103.6131,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-sumsel",
+  "unit_id": "sumsel",
+  "nama": "Depo BPBPK Sumatera Selatan",
+  "lat": -2.9761,
+  "lng": 104.7754,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-babel",
+  "unit_id": "babel",
+  "nama": "Depo BPBPK Kep. Bangka Belitung",
+  "lat": -2.1291,
+  "lng": 106.109,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-bengkulu",
+  "unit_id": "bengkulu",
+  "nama": "Depo BPBPK Bengkulu",
+  "lat": -3.7928,
+  "lng": 102.2608,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-lampung",
+  "unit_id": "lampung",
+  "nama": "Depo BPBPK Lampung",
+  "lat": -5.3971,
+  "lng": 105.2668,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-banten",
+  "unit_id": "banten",
+  "nama": "Depo BPBPK Banten",
+  "lat": -6.12,
+  "lng": 106.1503,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-jabar",
+  "unit_id": "jabar",
+  "nama": "Depo BPBPK Jawa Barat",
+  "lat": -6.9175,
+  "lng": 107.6191,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-jakmet",
+  "unit_id": "jakmet",
+  "nama": "Depo BPBPK Jakarta Metropolitan",
+  "lat": -6.2088,
+  "lng": 106.8456,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-jateng",
+  "unit_id": "jateng",
+  "nama": "Depo BPBPK Jawa Tengah",
+  "lat": -6.9667,
+  "lng": 110.4167,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-diy",
+  "unit_id": "diy",
+  "nama": "Depo BPBPK D.I. Yogyakarta",
+  "lat": -7.7956,
+  "lng": 110.3695,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-jatim",
+  "unit_id": "jatim",
+  "nama": "Depo BPBPK Jawa Timur",
+  "lat": -7.2575,
+  "lng": 112.7521,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-kalbar",
+  "unit_id": "kalbar",
+  "nama": "Depo BPBPK Kalimantan Barat",
+  "lat": -0.0263,
+  "lng": 109.3425,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-kalteng",
+  "unit_id": "kalteng",
+  "nama": "Depo BPBPK Kalimantan Tengah",
+  "lat": -2.2161,
+  "lng": 113.9135,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-kalsel",
+  "unit_id": "kalsel",
+  "nama": "Depo BPBPK Kalimantan Selatan",
+  "lat": -3.3194,
+  "lng": 114.5908,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-kaltim",
+  "unit_id": "kaltim",
+  "nama": "Depo BPBPK Kalimantan Timur",
+  "lat": -0.5022,
+  "lng": 117.1536,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-kaltara",
+  "unit_id": "kaltara",
+  "nama": "Depo BPBPK Kalimantan Utara",
+  "lat": 2.8375,
+  "lng": 117.3653,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-bali",
+  "unit_id": "bali",
+  "nama": "Depo BPBPK Bali",
+  "lat": -8.6705,
+  "lng": 115.2126,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-ntb",
+  "unit_id": "ntb",
+  "nama": "Depo BPBPK Nusa Tenggara Barat",
+  "lat": -8.5833,
+  "lng": 116.1167,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-ntt",
+  "unit_id": "ntt",
+  "nama": "Depo BPBPK Nusa Tenggara Timur",
+  "lat": -10.1772,
+  "lng": 123.607,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-sulut",
+  "unit_id": "sulut",
+  "nama": "Depo BPBPK Sulawesi Utara",
+  "lat": 1.4748,
+  "lng": 124.8421,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-sulteng",
+  "unit_id": "sulteng",
+  "nama": "Depo BPBPK Sulawesi Tengah",
+  "lat": -0.8917,
+  "lng": 119.8707,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-sultra",
+  "unit_id": "sultra",
+  "nama": "Depo BPBPK Sulawesi Tenggara",
+  "lat": -3.9985,
+  "lng": 122.5129,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-sulbar",
+  "unit_id": "sulbar",
+  "nama": "Depo BPBPK Sulawesi Barat",
+  "lat": -2.6749,
+  "lng": 118.8885,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-sulsel",
+  "unit_id": "sulsel",
+  "nama": "Depo BPBPK Sulawesi Selatan",
+  "lat": -5.1477,
+  "lng": 119.4327,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-gorontalo",
+  "unit_id": "gorontalo",
+  "nama": "Depo BPBPK Gorontalo",
+  "lat": 0.5435,
+  "lng": 123.0568,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-maluku",
+  "unit_id": "maluku",
+  "nama": "Depo BPBPK Maluku",
+  "lat": -3.6954,
+  "lng": 128.1814,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-malut",
+  "unit_id": "malut",
+  "nama": "Depo BPBPK Maluku Utara",
+  "lat": 0.7893,
+  "lng": 127.3779,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-papua",
+  "unit_id": "papua",
+  "nama": "Depo BPBPK Papua",
+  "lat": -2.5337,
+  "lng": 140.7181,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ },
+ {
+  "id": "d-pabar",
+  "unit_id": "pabar",
+  "nama": "Depo BPBPK Papua Barat",
+  "lat": -0.8615,
+  "lng": 134.062,
+  "aktif": true,
+  "sumber_koordinat": "import_pdf"
+ }
+]
