@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { menu, bolehBuka, type IdMenu } from "@/lib/menu";
+import { menu, bergembok, bolehBuka, type IdMenu } from "@/lib/menu";
 import { sesiSaya, type Sesi } from "@/lib/sesi";
 import { PERAN_LABEL } from "@/lib/label";
 import { IkonGembok, IkonMenu } from "./shell/ikon-menu";
@@ -38,12 +38,22 @@ async function IsiHalamanMenu({
         <h1 className="m-0 text-lg font-semibold text-navy">{item.label} terkunci</h1>
         <p className="m-0 text-[13px] text-muted">
           Halaman ini hanya untuk {siapa.join(", ").replace(/, ([^,]*)$/, " dan $1")}.
-          {sesi.peran === "publik" && " Masuk lewat tombol di kanan atas."}
+          {sesi.peran === "publik" && " Pilih akun lewat tombol di kanan atas."}
         </p>
       </section>
     );
   }
-  return <>{children(sesi)}</>;
+  return (
+    <>
+      {bergembok(item, sesi.peran) && (
+        <p className="mb-3 flex items-center gap-2 rounded-lg border border-line bg-card px-3 py-2 text-xs text-muted">
+          <IkonGembok className="flex-none text-[#9aa3b5]" />
+          Tampilan publik: hanya total unit, tanpa kondisi dan tanpa isian. Pilih akun di kanan atas untuk melihat rinciannya.
+        </p>
+      )}
+      {children(sesi)}
+    </>
+  );
 }
 
 export function JudulHalaman({ id, sub }: { id: IdMenu; sub?: React.ReactNode }) {

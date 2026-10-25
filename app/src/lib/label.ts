@@ -1,7 +1,8 @@
 // Label antarmuka yang masih bisa berubah (lihat CLAUDE.md "Penamaan").
 // Istilah "sarpras" vs "peralatan & kendaraan" belum final: ganti di sini saja.
 export const LABEL = {
-  produk: "AVERA",
+  // Nama tampil (keputusan 25 Okt 2026); "AVERA" tetap nama kode proyek.
+  produk: "Tanggap Darurat DJCK",
   produkResmi: "Modul Data Inventaris Peralatan dan Kendaraan Tanggap Darurat",
   instansi: "Direktorat Jenderal Cipta Karya",
   sarpras: "Peralatan & Kendaraan",

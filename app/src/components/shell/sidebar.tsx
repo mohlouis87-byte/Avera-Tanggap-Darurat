@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MENU, bolehBuka } from "@/lib/menu";
+import { MENU, bergembok, bolehBuka } from "@/lib/menu";
 import type { Peran } from "@/lib/sesi";
 import { PERAN_LABEL } from "@/lib/label";
 import { IkonGembok, IkonMenu } from "./ikon-menu";
 
-// Sidebar kiri Konsep 3.5. Menu yang belum boleh dibuka tetap tampil dengan gembok.
+// Sidebar kiri Konsep 3.5. Menu yang perlu login tampil dengan gembok; sebagian tetap bisa dibuka Publik
+// selama tahap presentasi (lihat `publikSementara` di lib/menu.ts).
 // Di layar sempit berubah menjadi strip mendatar di bawah header.
 // Tanpa `peran` (selagi sesi dimuat) menu tampil netral tanpa gembok.
 export function Sidebar({ peran, label }: { peran?: Peran; label?: string }) {
@@ -25,25 +26,26 @@ export function Sidebar({ peran, label }: { peran?: Peran; label?: string }) {
       </div>
       {MENU.map((m) => {
         const boleh = !peran || bolehBuka(m, peran);
+        const gembok = Boolean(peran) && bergembok(m, peran!);
         const on = aktif(m.href);
         return (
           <Link
             key={m.id}
             href={m.href}
             aria-current={on ? "page" : undefined}
-            title={boleh ? undefined : "Masuk untuk membuka"}
+            title={!gembok ? undefined : boleh ? "Tampilan publik: total unit saja" : "Pilih akun untuk membuka"}
             className={`flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-medium min-[901px]:py-2.5
               ${on ? "bg-navy text-white" : boleh ? "text-[#3a4458] hover:bg-[#f2f5f9] hover:text-navy" : "text-[#9aa3b5] hover:bg-[#f7f8fb]"}`}
           >
             <IkonMenu id={m.id} className={`flex-none ${on ? "text-white" : "text-[#7a859b]"}`} />
             <span>{m.label}</span>
-            {!boleh && <IkonGembok className="ml-auto text-[#b4bccb]" />}
+            {gembok && <IkonGembok className={`ml-auto ${on ? "text-white/70" : "text-[#b4bccb]"}`} />}
           </Link>
         );
       })}
       <p className="mx-1.5 mt-auto hidden border-t border-line pt-3 text-[11px] text-muted min-[901px]:block">
         {!peran ? null : peran === "publik" ? (
-          "Menu bergembok terbuka setelah masuk."
+          "Menu bergembok perlu akun. Untuk sementara Depo, Sarpras, dan Mudik & Nataru bisa dilihat (total unit saja)."
         ) : (
           <>
             Masuk sebagai <b>{label ?? PERAN_LABEL[peran]}</b>

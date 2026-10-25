@@ -26,7 +26,14 @@ Kerjakan berurutan; tiap tahap diuji dan bisa didemokan sebelum lanjut.
 - `npm run impor` (di `app/`): referensi selalu diperbarui; inventaris, posko, peminjaman, foto hanya ditambah bila belum ada (`npm run impor -- --timpa` untuk mengembalikan ke angka PDF). `npm run cek-impor` membandingkan dengan angka di docs/05.
 - Hasil: 35 unit kerja, 35 depo, 15 jenis, 525 baris inventaris (4.963 unit, 95 ber-flag), 2 kegiatan, 45 posko (28.962 orang, 205 personil, 132 unit armada), 177 foto di bucket `dokumentasi` (`{unit}/{posko}/{file}`), 222 draf peminjaman `perlu_dilengkapi` (1.084 unit; selisih 26 unit dari angka PDF 1.110 karena keterangan tidak cocok, sudah diberi catatan).
 - Belum: thumbnail foto (dibuat saat fitur unggah foto di Tahap 7), ikon jenis (Tahap 4).
-- Keputusan: mode "Akses terbuka" (ganti akun tanpa kata sandi) boleh dipasang di alamat publik sampai pimpinan menyetujui login; publik nantinya boleh membaca inventaris secara terbatas (aturan dibahas setelah Tahap 2).
+- Keputusan: mode "Akses terbuka" (ganti akun tanpa kata sandi) boleh dipasang di alamat publik sampai pimpinan menyetujui login.
+
+**Keputusan setelah Tahap 2 (25 Okt 2026, dari prototipe Konsep 3.5)**
+- Nama tampil di header: **Tanggap Darurat DJCK**.
+- Publik melihat data seperti Beranda prototipe: total per jenis (filter Semua / BPBPK / Depo Pusat), total per BPBPK di peta, titik depo & posko, statistik kegiatan terakhir (posko, unit diturunkan, personil, pemanfaat, grafik harian, tren). Tanpa kondisi dan pinjam-pakai.
+- Sidebar Publik: menu bergembok tetap tampil; Depo, Sarpras, Mudik & Nataru **bisa dibuka** read-only (total unit saja, tanpa isian). Peminjaman, Laporan, Log, Cek Data tetap terkunci.
+- Migrasi 0005: `publik_inventaris()`, `publik_posko()`, `publik_depo()` + sakelar `pengaturan.publik_lihat_rincian`; kegiatan & data historis boleh dibaca anon.
+- "Kegiatan berikutnya" dihitung mundur ke tanggal mulai (sama dengan prototipe).
 
 ## Hal terbuka untuk didiskusikan dengan tim/pimpinan
 
