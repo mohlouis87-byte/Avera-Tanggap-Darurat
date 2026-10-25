@@ -22,6 +22,12 @@ Kerjakan berurutan; tiap tahap diuji dan bisa didemokan sebelum lanjut.
 - **Keputusan:** login asli ditunda sampai presentasi disetujui. Sementara memakai **mode demo** (pemilih peran Publik / Operator BPBPK / Admin / Pimpinan) dengan akun demo per peran, sehingga RLS tetap diuji.
 - Layout Konsep 3.5 (header + sidebar, menu terkunci untuk publik), Beranda 4 kartu total, halaman menu lain berupa kerangka.
 
+**Tahap 2 (Impor data awal) — selesai 25 Okt 2026**
+- `npm run impor` (di `app/`): referensi selalu diperbarui; inventaris, posko, peminjaman, foto hanya ditambah bila belum ada (`npm run impor -- --timpa` untuk mengembalikan ke angka PDF). `npm run cek-impor` membandingkan dengan angka di docs/05.
+- Hasil: 35 unit kerja, 35 depo, 15 jenis, 525 baris inventaris (4.963 unit, 95 ber-flag), 2 kegiatan, 45 posko (28.962 orang, 205 personil, 132 unit armada), 177 foto di bucket `dokumentasi` (`{unit}/{posko}/{file}`), 222 draf peminjaman `perlu_dilengkapi` (1.084 unit; selisih 26 unit dari angka PDF 1.110 karena keterangan tidak cocok, sudah diberi catatan).
+- Belum: thumbnail foto (dibuat saat fitur unggah foto di Tahap 7), ikon jenis (Tahap 4).
+- Keputusan: mode "Akses terbuka" (ganti akun tanpa kata sandi) boleh dipasang di alamat publik sampai pimpinan menyetujui login; publik nantinya boleh membaca inventaris secara terbatas (aturan dibahas setelah Tahap 2).
+
 ## Hal terbuka untuk didiskusikan dengan tim/pimpinan
 
 - Menu Kegiatan per balai untuk operator, dan apakah operator boleh melihat data nasional (read-only).

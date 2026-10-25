@@ -29,3 +29,11 @@ src/proxy.ts        penyegar sesi Supabase (Next.js 16: pengganti middleware)
 ```
 
 Database: `../supabase/migrations/` (0001 skema, 0002 RLS, 0003 log aktivitas & storage).
+
+## Impor data awal (Tahap 2)
+
+```
+npm run impor        # aman dijalankan ulang; data yang sudah ada tidak ditimpa
+npm run impor -- --timpa   # kembalikan inventaris/posko/peminjaman ke angka PDF
+npm run cek-impor    # bandingkan dengan angka di docs/05-data-awal.md
+```

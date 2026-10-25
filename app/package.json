@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "impor": "node --env-file=.env.local scripts/impor-data-awal.mts",
+    "cek-impor": "node --env-file=.env.local scripts/cek-impor.mts"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
