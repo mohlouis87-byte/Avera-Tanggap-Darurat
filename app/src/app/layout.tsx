@@ -29,8 +29,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // suppressHydrationWarning: atribut data-sidebar dipasang skrip di bawah sebelum React aktif
     <html lang="id" className={`${poppins.variable} antialiased`} suppressHydrationWarning>
       <head>
-        {/* Pulihkan pilihan sidebar diciutkan sebelum halaman tampil (tanpa kedip) */}
-        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("avera_sidebar")==="ciut")document.documentElement.dataset.sidebar="ciut"}catch(e){}` }} />
+        {/* Pulihkan mode sidebar (ciut / hover) sebelum halaman tampil (tanpa kedip) */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var m=localStorage.getItem("avera_sidebar");if(m==="ciut"||m==="hover")document.documentElement.dataset.sidebar=m}catch(e){}` }} />
       </head>
       <body className="min-h-screen">
         <Header>

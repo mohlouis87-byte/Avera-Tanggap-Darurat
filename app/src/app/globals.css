@@ -121,31 +121,45 @@ body {
   font-size: 11.5px;
 }
 
-/* ===== Sidebar diciutkan (ikon saja), layar lebar ===== */
+/* ===== Mode sidebar (layar lebar): lebar | ciut (ikon saja) | hover (ikon, melebar melayang saat disentuh kursor)
+   Diatur lewat <html data-sidebar>, lihat KontrolSidebar di components/shell/sidebar.tsx ===== */
 @media (min-width: 901px) {
   body > div.grid {
     transition: grid-template-columns 0.2s ease;
   }
-  html[data-sidebar="ciut"] body > div.grid {
+  html[data-sidebar="ciut"] body > div.grid,
+  html[data-sidebar="hover"] body > div.grid {
     grid-template-columns: 64px minmax(0, 1fr);
   }
-  html[data-sidebar="ciut"] aside[aria-label="Menu"] {
+  /* Mode hover: lebar sidebar sendiri yang berubah, melayang di atas isi (isi halaman tidak bergeser) */
+  html[data-sidebar="hover"] aside[aria-label="Menu"] {
+    width: 64px;
+    overflow-x: hidden;
+    transition: width 0.18s ease, box-shadow 0.18s ease;
+  }
+  html[data-sidebar="hover"] aside[aria-label="Menu"]:hover,
+  html[data-sidebar="hover"] aside[aria-label="Menu"]:has(:focus-visible) {
+    width: 220px;
+    box-shadow: 8px 0 24px rgba(15, 42, 95, 0.14);
+  }
+  /* Tampilan ikon saja: mode ciut, dan mode hover saat tidak disentuh */
+  html[data-sidebar="ciut"] aside[aria-label="Menu"],
+  html[data-sidebar="hover"] aside[aria-label="Menu"]:not(:hover):not(:has(:focus-visible)) {
     padding-inline: 8px;
   }
-  html[data-sidebar="ciut"] aside[aria-label="Menu"] .sb-teks,
-  html[data-sidebar="ciut"] aside[aria-label="Menu"] .sb-gembok {
+  html[data-sidebar="ciut"] aside[aria-label="Menu"] :is(.sb-teks, .sb-gembok),
+  html[data-sidebar="hover"] aside[aria-label="Menu"]:not(:hover):not(:has(:focus-visible)) :is(.sb-teks, .sb-gembok) {
     display: none;
   }
-  html[data-sidebar="ciut"] aside[aria-label="Menu"] .sb-kepala {
-    justify-content: center;
-    padding-left: 0;
-  }
-  html[data-sidebar="ciut"] aside[aria-label="Menu"] .sb-menu {
+  html[data-sidebar="ciut"] aside[aria-label="Menu"] .sb-menu,
+  html[data-sidebar="hover"] aside[aria-label="Menu"]:not(:hover):not(:has(:focus-visible)) .sb-menu {
     justify-content: center;
     padding-inline: 0;
   }
-  html[data-sidebar="ciut"] .sb-panah {
-    transform: rotate(180deg);
+  html[data-sidebar="ciut"] aside[aria-label="Menu"] .sb-kontrol,
+  html[data-sidebar="hover"] aside[aria-label="Menu"]:not(:hover):not(:has(:focus-visible)) .sb-kontrol {
+    justify-content: center;
+    padding-inline: 0;
   }
 }
 
