@@ -59,6 +59,11 @@ Kerjakan berurutan; tiap tahap diuji dan bisa didemokan sebelum lanjut.
 - Diuji sebagai Operator Jambi & Admin (lengkapi draf, catat baru + unggah BAST, lewat jatuh tempo, kembali dengan 1 RR); data uji & berkas sudah dihapus.
 - Catatan pengembangan: menambah fungsi ke file lewat perintah shell kadang tidak terbaca server dev (Turbopack); restart `npm run dev` bila muncul "… is not a function".
 
+**Tahap 6 (Beranda/dasbor) — selesai 25 Okt 2026**
+- Publik: 4 kartu (total unit, jenis, kegiatan berikutnya H-xx ke tanggal mulai, depo aktif), peta Leaflet + OSM dengan lapisan Depo (oranye, ukuran sesuai unit) & Posko kegiatan terakhir (merah), panel wilayah saat titik depo diklik (total unit, posko & pemanfaat, jumlah per jenis), panel jumlah per jenis dengan cakupan Semua / BPBPK / Depo Pusat, statistik kegiatan terakhir + deret harian + grafik pemanfaat harian & tren 2024–2026.
+- Login: kartu Kondisi unit (baik/RR/RB/belum, dipinjam), Total, Kegiatan berikutnya (+ posko terdaftar), Perlu perbaikan (RR+RB, baris perlu verifikasi) masing-masing dengan "Lihat detail"; panel wilayah menampilkan ubin kondisi & daftar verifikasi; panel jenis menampilkan pil kondisi.
+- Grafik memakai Recharts 3.10.1 (gratis). Angka sama dengan prototipe: 4.315 terdata (3.768/137/410/648), 547 perlu perbaikan, 45 posko di 25 provinsi, 132 unit, 205 personil, 28.962 orang, puncak 4.436 orang (H+4).
+
 ## Hal terbuka untuk didiskusikan dengan tim/pimpinan
 
 - Menu Kegiatan per balai untuk operator, dan apakah operator boleh melihat data nasional (read-only).

@@ -13,6 +13,8 @@ export type Titik = {
   nilai: number;
   satuan: string;
   warna?: string; // default biru
+  jari?: number; // ukuran tetap (mis. titik posko); tanpa ini ukuran mengikuti nilai
+  ikutSkala?: boolean; // false = tidak dihitung untuk skala/legenda
 };
 
 const URL_TILE = process.env.NEXT_PUBLIC_MAP_TILE_URL || "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
@@ -27,15 +29,22 @@ export function PetaTitik({
   judulSkala,
   tinggi = 340,
   catatan,
+  onPilih,
+  warnaSkala = "#2f6fe4",
 }: {
   titik: Titik[];
   judulSkala: string;
   tinggi?: number;
   catatan?: React.ReactNode;
+  onPilih?: (t: Titik) => void;
+  warnaSkala?: string;
 }) {
   const wadah = useRef<HTMLDivElement>(null);
   const peta = useRef<PetaLeaflet | null>(null);
-  const maks = Math.max(1, ...titik.map((t) => t.nilai));
+  const maks = Math.max(1, ...titik.filter((t) => t.ikutSkala !== false).map((t) => t.nilai));
+  const pilih = useRef(onPilih);
+  const sudahPas = useRef(false);
+  useEffect(() => { pilih.current = onPilih; });
   const jari = (v: number) => (v <= 0 ? 3 : 4 + 18 * Math.sqrt(v / maks));
 
   useEffect(() => {
@@ -49,10 +58,11 @@ export function PetaTitik({
       }
       const m = peta.current;
       m.eachLayer((l) => { if (l instanceof L.CircleMarker) m.removeLayer(l); });
-      const urut = [...titik].sort((a, b) => b.nilai - a.nilai); // titik kecil di atas
+      const r = (t: Titik) => t.jari ?? jari(t.nilai);
+      const urut = [...titik].sort((a, b) => r(b) - r(a)); // titik kecil digambar terakhir (di atas)
       for (const t of urut) {
         L.circleMarker([t.lat, t.lng], {
-          radius: jari(t.nilai),
+          radius: t.jari ?? jari(t.nilai),
           color: "#fff",
           weight: 1.5,
           fillColor: t.nilai > 0 ? (t.warna ?? "#2f6fe4") : "#b4bccb",
@@ -62,9 +72,11 @@ export function PetaTitik({
             `<b>${esc(t.nama)}</b>${t.sub ? `<br><span style="color:#6b7487">${esc(t.sub)}</span>` : ""}<br>${t.nilai.toLocaleString("id-ID")} ${esc(t.satuan)}`,
             { direction: "top" },
           )
+          .on("click", () => pilih.current?.(t))
           .addTo(m);
       }
-      if (urut.length) {
+      if (urut.length && !sudahPas.current) {
+        sudahPas.current = true;
         const b = L.latLngBounds(urut.map((t) => [t.lat, t.lng] as [number, number]));
         m.fitBounds(b, { padding: [24, 24], maxZoom: 9 });
       }
@@ -84,7 +96,7 @@ export function PetaTitik({
         <b className="text-fg">{judulSkala}</b>
         {contoh.map((v) => (
           <span key={v} className="inline-flex items-center gap-1.5">
-            <i className="inline-block rounded-full bg-[#2f6fe4] opacity-85" style={{ width: jari(v) * 2, height: jari(v) * 2 }} />
+            <i className="inline-block rounded-full opacity-85" style={{ width: jari(v) * 2, height: jari(v) * 2, background: warnaSkala }} />
             {v.toLocaleString("id-ID")}
           </span>
         ))}
