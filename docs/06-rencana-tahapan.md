@@ -64,6 +64,14 @@ Kerjakan berurutan; tiap tahap diuji dan bisa didemokan sebelum lanjut.
 - Login: kartu Kondisi unit (baik/RR/RB/belum, dipinjam), Total, Kegiatan berikutnya (+ posko terdaftar), Perlu perbaikan (RR+RB, baris perlu verifikasi) masing-masing dengan "Lihat detail"; panel wilayah menampilkan ubin kondisi & daftar verifikasi; panel jenis menampilkan pil kondisi.
 - Grafik memakai Recharts 3.10.1 (gratis). Angka sama dengan prototipe: 4.315 terdata (3.768/137/410/648), 547 perlu perbaikan, 45 posko di 25 provinsi, 132 unit, 205 personil, 28.962 orang, puncak 4.436 orang (H+4).
 
+**Tahap 7 (Kegiatan & posko) — selesai 25 Okt 2026**
+- `/kegiatan?k=<id>`: pemilih kegiatan (yang belum punya posko diberi keterangan), admin: buat kegiatan & ubah status (Persiapan/Berjalan/Selesai).
+- Persiapan: H-xx, unit dibutuhkan / terpenuhi / kekurangan, kebutuhan vs siap pakai per jenis, papan rencana per unit kerja (operator: ubah rencana unitnya), usulan dukungan Depo Pusat, posko terdaftar. Admin: "Isi awal dari kegiatan sebelumnya" (salin jumlah posko & armada per unit sebagai titik awal; tidak menimpa rencana yang sudah ada). Label status papan: Cukup / Kurang n unit / Belum terdata (tanpa Siap/Waspada/Kritis).
+- Berjalan/Selesai: statistik (dibandingkan ringkasan PDF), tren 14 titik 2024–2026 & tabel tren (Mudik), deret & grafik harian, 5 tertinggi/terendah, peringkat pemanfaat per posko (filter unit kerja).
+- Daftarkan/ubah posko: koordinat GPS HP (hanya perangkat sentuh), tempel link Maps, manual; periode; personil; armada semua jenis.
+- `/kegiatan/posko/[id]`: grafik pria/wanita batang tegak, peta lokasi, armada, log pemanfaat harian (upsert per tanggal, hapus), foto dokumentasi (signed URL 1 jam; unggah diperkecil 1600 px + thumbnail 400 px di peramban; EXIF lokasi & waktu dibaca dengan pembaca sendiri `lib/exif.ts`; tawaran "pakai lokasi dari foto" bila posko belum berkoordinat). Publik tidak membuka detail posko.
+- Tanpa migrasi baru (RLS dari 0002/0003 sudah mencukupi). Diuji sebagai Publik, Admin, Operator Jambi; data uji & foto uji sudah dihapus.
+
 ## Hal terbuka untuk didiskusikan dengan tim/pimpinan
 
 - Menu Kegiatan per balai untuk operator, dan apakah operator boleh melihat data nasional (read-only).

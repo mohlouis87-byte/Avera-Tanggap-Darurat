@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Poppins } from "next/font/google";
 import { Header, AreaPengguna, AreaPenggunaMemuat } from "@/components/shell/header";
-import { Sidebar } from "@/components/shell/sidebar";
+import { Sidebar, SidebarKerangka } from "@/components/shell/sidebar";
 import { LABEL } from "@/lib/label";
 import { sesiSaya } from "@/lib/sesi";
 import "./globals.css";
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </Suspense>
         </Header>
         <div className="grid items-start min-[901px]:grid-cols-[220px_minmax(0,1fr)]">
-          <Suspense fallback={<Sidebar />}>
+          <Suspense fallback={<SidebarKerangka />}>
             <SidebarSesi />
           </Suspense>
           <main className="min-w-0 px-4 pt-[18px] pb-10">

@@ -10,10 +10,18 @@ import { IkonGembok, IkonMenu } from "./ikon-menu";
 // Sidebar kiri Konsep 3.5. Menu yang perlu login tampil dengan gembok; sebagian tetap bisa dibuka Publik
 // selama tahap presentasi (lihat `publikSementara` di lib/menu.ts).
 // Di layar sempit berubah menjadi strip mendatar di bawah header.
-// Tanpa `peran` (selagi sesi dimuat) menu tampil netral tanpa gembok.
-export function Sidebar({ peran, label }: { peran?: Peran; label?: string }) {
-  const path = usePathname();
-  const aktif = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+export function Sidebar({ peran, label }: { peran: Peran; label?: string }) {
+  return <IsiSidebar peran={peran} label={label} path={usePathname()} />;
+}
+
+// Kerangka selagi sesi dimuat: netral (tanpa gembok & tanpa menu aktif) dan tidak membaca URL,
+// agar halaman berparameter tetap bisa dirender statis.
+export function SidebarKerangka() {
+  return <IsiSidebar path="" />;
+}
+
+function IsiSidebar({ peran, label, path }: { peran?: Peran; label?: string; path: string }) {
+  const aktif = (href: string) => Boolean(path) && (href === "/" ? path === "/" : path.startsWith(href));
 
   return (
     <aside

@@ -87,7 +87,8 @@ export function PetaTitik({
 
   useEffect(() => () => { peta.current?.remove(); peta.current = null; }, []);
 
-  const contoh = [maks, Math.round(maks / 4), Math.max(1, Math.round(maks / 20))].filter((v, i, a) => v > 0 && a.indexOf(v) === i);
+  const adaSkala = titik.some((t) => t.ikutSkala !== false);
+  const contoh = adaSkala ? [maks, Math.round(maks / 4), Math.max(1, Math.round(maks / 20))].filter((v, i, a) => v > 0 && a.indexOf(v) === i) : [];
 
   return (
     <div className="grid gap-2">
@@ -100,7 +101,7 @@ export function PetaTitik({
             {v.toLocaleString("id-ID")}
           </span>
         ))}
-        <span className="inline-flex items-center gap-1.5"><i className="inline-block size-1.5 rounded-full bg-[#b4bccb]" />0</span>
+        {adaSkala && <span className="inline-flex items-center gap-1.5"><i className="inline-block size-1.5 rounded-full bg-[#b4bccb]" />0</span>}
         {catatan}
       </div>
     </div>
