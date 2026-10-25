@@ -59,7 +59,7 @@ async function Sarpras({ sesi, searchParams }: { sesi: Sesi; searchParams: PageP
       return {
         id: d.id, nama: d.nama, sub: u && u.tipe !== "pusat" ? u.nama : undefined, lat: d.lat!, lng: d.lng!,
         nilai: data.baris.find((b) => b.depo_id === d.id && b.jenis_id === jenis.id)?.stok ?? 0,
-        satuan: "unit", warna: u?.tipe === "pusat" ? "#f39c12" : undefined,
+        satuan: "unit", warna: u?.tipe === "pusat" ? "#f39c12" : undefined, jari: 4.5, ikutSkala: false,
       };
     });
 
@@ -128,11 +128,17 @@ async function Sarpras({ sesi, searchParams }: { sesi: Sesi; searchParams: PageP
             </div>
             <PetaTitik
               titik={titik}
-              judulSkala={`Jumlah ${jenis.nama} (unit)`}
-              catatan={titik.some((t) => t.warna) ? <span className="inline-flex items-center gap-1.5"><i className="inline-block size-2.5 rounded-full bg-orange" />Depo Pusat Bekasi</span> : undefined}
+              judulSkala={`Sebaran ${jenis.nama}`}
+              catatan={
+                <>
+                  <span className="inline-flex items-center gap-1.5"><i className="inline-block size-2.5 rounded-full bg-blue" />Depo BPBPK</span>
+                  {titik.some((t) => t.warna) && <span className="inline-flex items-center gap-1.5"><i className="inline-block size-2.5 rounded-full bg-orange" />Depo Pusat Bekasi</span>}
+                  {titik.some((t) => t.nilai <= 0) && <span className="inline-flex items-center gap-1.5"><i className="inline-block size-2.5 rounded-full bg-[#b4bccb]" />Depo tanpa {jenis.nama}</span>}
+                </>
+              }
             />
             <p className="m-0 text-[11.5px] text-muted">
-              Satu titik = satu depo; besar titik sesuai jumlah unit. Pewarnaan provinsi menyusul setelah data batas wilayah tersedia.
+              Satu titik = satu depo; arahkan kursor ke titik untuk melihat jumlah unit. Pewarnaan provinsi menyusul setelah data batas wilayah tersedia.
             </p>
           </section>
 
