@@ -115,6 +115,89 @@ body {
   font-weight: 700;
   background: #f6f8fb;
 }
+.tabel-rapat th,
+.tabel-rapat td {
+  padding: 4px 6px;
+  font-size: 11.5px;
+}
+
+/* ===== Laporan: halaman cetak 16:9 landscape (docs/03) ===== */
+.hal + .hal,
+.hal-pemisah + .hal {
+  margin-top: 12px;
+}
+/* Halaman cetak: selebar area cetak (16in − margin 1.1in) tanpa sidebar, agar grafik mengukur lebar yang sama dengan PDF */
+.lembar-cetak {
+  width: 14.9in;
+  margin: 0 auto;
+}
+body:has(.lembar-cetak) aside[aria-label="Menu"] {
+  display: none;
+}
+body:has(.lembar-cetak) > div.grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+body:has(.lembar-cetak) main {
+  overflow-x: auto;
+}
+@page {
+  size: 16in 9in;
+  margin: 0.45in 0.55in 0.6in;
+  @bottom-right {
+    content: "Halaman " counter(page) " dari " counter(pages);
+    font-family: Poppins, sans-serif;
+    font-size: 9pt;
+    color: #6b7487;
+  }
+  @bottom-left {
+    content: "Tanggap Darurat DJCK · Modul Data Inventaris Peralatan dan Kendaraan Tanggap Darurat";
+    font-family: Poppins, sans-serif;
+    font-size: 9pt;
+    color: #6b7487;
+  }
+}
+@media print {
+  body {
+    background: #fff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  body > header,
+  aside[aria-label="Menu"],
+  .cetak-sembunyi,
+  .leaflet-control-zoom,
+  nextjs-portal {
+    display: none !important;
+  }
+  body > div {
+    display: block !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  .hal {
+    break-before: page;
+    break-inside: avoid;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .hal-padat {
+    break-inside: auto;
+  }
+  .hal-padat thead {
+    display: table-header-group;
+  }
+  .hal-padat tr {
+    break-inside: avoid;
+  }
+  .hal-sampul {
+    break-before: auto;
+    padding: 0.55in 0.65in !important;
+    min-height: 7.7in;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

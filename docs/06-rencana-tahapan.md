@@ -72,6 +72,14 @@ Kerjakan berurutan; tiap tahap diuji dan bisa didemokan sebelum lanjut.
 - `/kegiatan/posko/[id]`: grafik pria/wanita batang tegak, peta lokasi, armada, log pemanfaat harian (upsert per tanggal, hapus), foto dokumentasi (signed URL 1 jam; unggah diperkecil 1600 px + thumbnail 400 px di peramban; EXIF lokasi & waktu dibaca dengan pembaca sendiri `lib/exif.ts`; tawaran "pakai lokasi dari foto" bila posko belum berkoordinat). Publik tidak membuka detail posko.
 - Tanpa migrasi baru (RLS dari 0002/0003 sudah mencukupi). Diuji sebagai Publik, Admin, Operator Jambi; data uji & foto uji sudah dihapus.
 
+**Tahap 8 (Laporan) — selesai 25 Okt 2026**
+- `/laporan`: pilih jenis (Laporan akhir kegiatan / Laporan inventaris), kegiatan, cakupan (admin & pimpinan: nasional atau satu unit; operator: hanya balainya, judul + nama balai, bagian perbandingan nasional disembunyikan). Status DRAF/FINAL, cek kelengkapan (posko tanpa foto/periode/koordinat/data pemanfaat, data perlu cek), setiap tabel bisa "Salin tabel" & "Unduh Excel" (.xlsx, `write-excel-file` 4.1.1).
+- Bagian laporan kegiatan mengikuti PDF sumber: Brief Notes otomatis (+ catatan selisih vs ringkasan PDF), rekap pengguna per hari, tren (Mudik), peta titik lokasi, dukungan per provinsi, rekap titik dukungan, rekap sarpras per unit kerja, dokumentasi satu halaman per posko (4 foto, angka bersatuan, pria/wanita batang tegak, armada, alamat, koordinat, periode). Laporan inventaris: rekap unit kerja × jenis + satu halaman per unit kerja (format PDF sumber).
+- `/laporan/cetak`: halaman cetak 16:9 landscape (`@page 16in 9in`, nomor "Halaman x dari y", footer), sampul, tiap bagian di halaman baru, kepala tabel diulang; judul halaman = nama berkas PDF. Diuji dengan Edge headless: laporan Mudik nasional 58 halaman, inventaris nasional 48 halaman, ukuran 1152×648 pt.
+- Final: tabel `laporan_final` (migrasi 0009) menyimpan snapshot + waktu + nama pemfinal; tanpa izin ubah/hapus. Nasional: admin; balai: operator unit itu/admin.
+- Logo PU: taruh berkas resmi di `app/public/logo-pu.png`; selama belum ada, sampul memakai teks instansi.
+- Tahap 2 (nanti): PDF dibuat di server (headless Chromium) untuk arsip/pengiriman otomatis.
+
 ## Hal terbuka untuk didiskusikan dengan tim/pimpinan
 
 - Menu Kegiatan per balai untuk operator, dan apakah operator boleh melihat data nasional (read-only).
