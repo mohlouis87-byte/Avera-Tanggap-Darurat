@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Poppins } from "next/font/google";
 import { Header, AreaPengguna, AreaPenggunaMemuat } from "@/components/shell/header";
-import { LayarHp } from "@/components/shell/layar-hp";
 import { Sidebar, SidebarKerangka } from "@/components/shell/sidebar";
 import { LABEL } from "@/lib/label";
 import { sesiSaya } from "@/lib/sesi";
@@ -19,6 +18,11 @@ export const metadata: Metadata = {
   description: `${LABEL.produkResmi} — ${LABEL.instansi}`,
 };
 
+// Versi HP belum dikerjakan (fokus desktop sampai disetujui pimpinan, 26 Okt 2026):
+// HP membuka tampilan desktop apa adanya (lebar 1280px, diperkecil agar muat), bisa dicubit untuk zoom.
+// Untuk versi HP nanti: hapus ekspor ini (Next.js kembali ke width=device-width).
+export const viewport: Viewport = { width: 1280, initialScale: undefined };
+
 // Kerangka (header, sidebar) dirender statis; bagian yang membaca sesi menyusul di balik <Suspense>.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -29,7 +33,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("avera_sidebar")==="ciut")document.documentElement.dataset.sidebar="ciut"}catch(e){}` }} />
       </head>
       <body className="min-h-screen">
-        <LayarHp />
         <Header>
           <Suspense fallback={<AreaPenggunaMemuat />}>
             <AreaPengguna />

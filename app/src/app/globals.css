@@ -121,20 +121,6 @@ body {
   font-size: 11.5px;
 }
 
-/* ===== Versi HP ditutup sementara (components/shell/layar-hp.tsx) ===== */
-.layar-hp {
-  display: none;
-}
-@media screen and (max-width: 767px) {
-  .layar-hp {
-    display: grid;
-  }
-  body > header,
-  body > div.grid {
-    display: none !important;
-  }
-}
-
 /* ===== Sidebar diciutkan (ikon saja), layar lebar ===== */
 @media (min-width: 901px) {
   body > div.grid {
