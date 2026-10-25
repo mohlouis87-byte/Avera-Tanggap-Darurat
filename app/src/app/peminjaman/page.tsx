@@ -113,7 +113,7 @@ async function Rekap({ sesi, searchParams }: { sesi: Sesi; searchParams: PagePro
         </div>
 
         <div className="flex flex-wrap items-end gap-2">
-          <nav className="seg" aria-label="Status">
+          <nav className="seg max-w-full overflow-x-auto [&>*]:whitespace-nowrap" aria-label="Status">
             {FILTER_STATUS.map(([k, l]) => (
               <Link key={k} href={url({ st: k, buka: undefined })} scroll={false} className={status === k ? "on" : ""}>{l}</Link>
             ))}

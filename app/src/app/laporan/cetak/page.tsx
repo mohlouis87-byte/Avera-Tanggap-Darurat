@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HalamanMenu } from "@/components/halaman";
 import { IsiLaporan, Sampul } from "@/components/laporan/isi";
 import { TombolCetak } from "@/components/laporan/tombol";
+import { ModeCetak } from "@/components/laporan/mode-cetak";
 import { muatKegiatanBeranda } from "@/lib/data/beranda";
 import { cakupanLaporan, cariLaporanFinal, susunLaporanInventaris, susunLaporanKegiatan, tautanFotoLaporan } from "@/lib/data/laporan";
 import { judulLaporan } from "@/lib/laporan";
@@ -37,6 +38,7 @@ async function Cetak({ sesi, searchParams }: { sesi: Sesi; searchParams: PagePro
 
   return (
     <div className="lembar-cetak grid gap-3">
+      <ModeCetak />
       <div className="cetak-sembunyi panel flex flex-wrap items-center justify-between gap-3">
         <div className="text-xs text-muted">
           <b className="block text-[14px] text-navy">{judulLaporan(d)}</b>

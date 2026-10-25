@@ -56,6 +56,8 @@ async function IsiKegiatan({ sesi, searchParams }: { sesi: Sesi; searchParams: P
     <div className="grid gap-3">
       <section className="panel flex flex-wrap items-end justify-between gap-4">
         <div className="grid gap-1.5">
+          {/* Judul tampil berupa pilihan kegiatan; h1 untuk pembaca layar */}
+          <h1 className="sr-only">{keg.nama}</h1>
           <span className="eyebrow">{keg.jenis} · {keg.status}</span>
           <PilihKegiatan
             nilai={keg.id}

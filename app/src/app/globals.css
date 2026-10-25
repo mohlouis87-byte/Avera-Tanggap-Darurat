@@ -131,13 +131,13 @@ body {
   width: 14.9in;
   margin: 0 auto;
 }
-body:has(.lembar-cetak) aside[aria-label="Menu"] {
+body.mode-cetak aside[aria-label="Menu"] {
   display: none;
 }
-body:has(.lembar-cetak) > div.grid {
+body.mode-cetak > div.grid {
   grid-template-columns: minmax(0, 1fr) !important;
 }
-body:has(.lembar-cetak) main {
+body.mode-cetak main {
   overflow-x: auto;
 }
 @page {
@@ -236,6 +236,8 @@ body:has(.lembar-cetak) main {
 .btn-link:hover { background: var(--blue-soft); }
 
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+/* Panel grid satu kolom: kolom tidak ikut melebar mengikuti isi (tabel/segmen panjang) di layar HP */
+.panel.grid { grid-template-columns: minmax(0, 1fr); }
 
 .pil { display: inline-flex; align-items: center; height: 21px; font-size: 11px; line-height: 1; font-weight: 600; border-radius: 6px; padding: 0 7px; white-space: nowrap; }
 .pil-g { background: #e3f5ea; color: #17703f; }

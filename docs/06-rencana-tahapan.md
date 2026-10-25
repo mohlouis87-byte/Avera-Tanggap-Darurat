@@ -80,6 +80,13 @@ Kerjakan berurutan; tiap tahap diuji dan bisa didemokan sebelum lanjut.
 - Logo PU: taruh berkas resmi di `app/public/logo-pu.png`; selama belum ada, sampul memakai teks instansi.
 - Tahap 2 (nanti): PDF dibuat di server (headless Chromium) untuk arsip/pengiriman otomatis.
 
+**Tahap 9 (Cek Data & penyempurnaan) — selesai 26 Okt 2026**
+- `/cek-data` (admin & pimpinan): ringkasan + filter unit kerja; empat bagian: inventaris perlu dicek (flags impor PDF + `Aturan:`), posko perlu verifikasi (flags PDF + cek otomatis koordinat kosong/ganda/di luar Indonesia/perkiraan desa), depo tanpa koordinat pasti, draf peminjaman per unit (tautan "Buka"). Data tetap apa adanya, hanya ditandai.
+- Uji aturan akses: `supabase/tests/uji_rls.sql` (jalankan di SQL Editor; semua di-ROLLBACK). Hasil 62/62 lulus: publik 14, operator 23, admin 12, pimpinan 13.
+- Tampilan HP (375 px): semua halaman tanpa geser ke samping; perbaikan: panel grid tidak ikut melebar, segmen status Peminjaman bisa digeser.
+- Aksesibilitas: semua input berlabel, tombol/tautan bernama, gambar ber-alt, satu h1 per halaman, `lang="id"`, fokus keyboard terlihat.
+- Halaman cetak: sidebar disembunyikan lewat kelas `body.mode-cetak` (bukan `:has()`), agar tidak ikut tersembunyi di halaman lain.
+
 ## Hal terbuka untuk didiskusikan dengan tim/pimpinan
 
 - Menu Kegiatan per balai untuk operator, dan apakah operator boleh melihat data nasional (read-only).
