@@ -121,24 +121,6 @@ body {
   font-size: 11.5px;
 }
 
-/* Titik peta berupa ikon jenis (halaman Sarpras): kotak putih berbingkai warna depo */
-.titik-ikon span {
-  display: flex;
-  width: 34px;
-  height: 24px;
-  box-sizing: border-box;
-  padding: 2px 3px;
-  background: #fff;
-  border: 2px solid;
-  border-radius: 7px;
-  box-shadow: 0 1px 4px rgba(15, 42, 95, 0.35);
-  cursor: pointer;
-}
-.titik-ikon svg {
-  width: 100%;
-  height: 100%;
-}
-
 /* ===== Laporan: halaman cetak 16:9 landscape (docs/03) ===== */
 .hal + .hal,
 .hal-pemisah + .hal {

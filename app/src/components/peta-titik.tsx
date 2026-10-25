@@ -16,7 +16,7 @@ export type Titik = {
   warna?: string; // default biru
   jari?: number; // ukuran tetap (mis. titik posko); tanpa ini ukuran mengikuti nilai
   ikutSkala?: boolean; // false = tidak dihitung untuk skala/legenda
-  ikon?: string | null; // kunci ikon jenis (IKON_BAWAAN); bila ada, titik digambar sebagai ikon berbingkai warna
+  ikon?: string | null; // kunci ikon jenis (IKON_BAWAAN); bila ada, titik digambar sebagai ikon (warna diabaikan)
 };
 
 const URL_TILE = process.env.NEXT_PUBLIC_MAP_TILE_URL || "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
@@ -69,7 +69,13 @@ export function PetaTitik({
         if (svg) {
           // SVG statis dari ikon-data.ts (bukan masukan pengguna)
           L.marker([t.lat, t.lng], {
-            icon: L.divIcon({ className: "titik-ikon", html: `<span style="border-color:${t.warna ?? "#2f6fe4"}">${svg}</span>`, iconSize: [34, 24], iconAnchor: [17, 12] }),
+            // Ikon polos tanpa bingkai; bayangan tipis agar tetap terbaca di atas peta
+            icon: L.divIcon({
+              className: "",
+              html: `<span style="display:block;cursor:pointer;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 2px rgba(15,42,95,.45))">${svg.replace("<svg ", '<svg width="34" height="22" ')}</span>`,
+              iconSize: [34, 22],
+              iconAnchor: [17, 11],
+            }),
             riseOnHover: true,
             alt: t.nama,
           })

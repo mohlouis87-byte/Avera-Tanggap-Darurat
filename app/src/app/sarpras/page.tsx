@@ -132,12 +132,18 @@ async function Sarpras({ sesi, searchParams }: { sesi: Sesi; searchParams: PageP
               judulSkala={`Sebaran ${jenis.nama}`}
               catatan={
                 <>
-                  <span className="inline-flex items-center gap-1.5"><i className="inline-block size-3 rounded-[4px] border-2 border-blue bg-white" />Depo BPBPK</span>
-                  {titik.some((t) => t.warna) && <span className="inline-flex items-center gap-1.5"><i className="inline-block size-3 rounded-[4px] border-2 border-orange bg-white" />Depo Pusat Bekasi</span>}                </>
+                  {jenis.ikon ? (
+                    <span className="inline-flex items-center gap-1.5"><IkonSarpras ikon={jenis.ikon} ukuran="xs" />Depo yang memiliki {jenis.nama}</span>
+                  ) : (
+                    <>
+                      <span className="inline-flex items-center gap-1.5"><i className="inline-block size-2.5 rounded-full bg-blue" />Depo BPBPK</span>
+                      {titik.some((t) => t.warna) && <span className="inline-flex items-center gap-1.5"><i className="inline-block size-2.5 rounded-full bg-orange" />Depo Pusat Bekasi</span>}
+                    </>
+                  )}                </>
               }
             />
             <p className="m-0 text-[11.5px] text-muted">
-              Satu titik = satu depo yang memiliki {jenis.nama}; arahkan kursor ke titik untuk melihat jumlah unit. Pewarnaan provinsi menyusul setelah data batas wilayah tersedia.
+              Satu tanda = satu depo yang memiliki {jenis.nama}; arahkan kursor ke tanda untuk melihat nama depo dan jumlah unit. Pewarnaan provinsi menyusul setelah data batas wilayah tersedia.
             </p>
           </section>
 
