@@ -55,10 +55,16 @@ export function PetaBeranda({
         <PetaTitik
           titik={titik}
           tinggi={420}
-          judulSkala="Jumlah peralatan & kendaraan per depo (unit)"
-          warnaSkala="#f39c12"
+          judulSkala="Sebaran depo & posko"
           onPilih={(t) => { const x = depo.find((d) => d.id === t.id); if (x) setPilih(x.unitId); }}
-          catatan={lapis.posko && labelPosko ? <span className="inline-flex items-center gap-1.5"><i className="inline-block size-2 rounded-full bg-[#c8452f]" />Posko (ukuran tetap)</span> : undefined}
+          catatan={
+            <>
+              {lapis.depo && <span className="inline-flex items-center gap-1.5"><i className="inline-block size-2.5 rounded-full bg-orange" />Depo</span>}
+              {lapis.depo && depo.some((d) => d.nilai <= 0) && <span className="inline-flex items-center gap-1.5"><i className="inline-block size-2.5 rounded-full bg-[#b4bccb]" />Depo belum ada unit</span>}
+              {lapis.posko && labelPosko && <span className="inline-flex items-center gap-1.5"><i className="inline-block size-2.5 rounded-full bg-[#c8452f]" />Posko</span>}
+              <span>Arahkan kursor ke titik untuk melihat jumlah unit/orang.</span>
+            </>
+          }
         />
         {u && <PanelWilayah u={u} tutup={() => setPilih(null)} />}
       </div>

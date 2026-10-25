@@ -87,7 +87,7 @@ async function IsiBeranda({ searchParams }: { searchParams: PageProps<"/">["sear
     .map((d) => ({
       id: d.id, unitId: d.unit_id, nama: d.nama,
       sub: tipeUnit.get(d.unit_id)?.tipe === "pusat" ? undefined : tipeUnit.get(d.unit_id)?.nama,
-      lat: d.lat!, lng: d.lng!, satuan: "unit", warna: "#f39c12",
+      lat: d.lat!, lng: d.lng!, satuan: "unit", warna: "#f39c12", jari: 4.5, ikutSkala: false,
       nilai: data.baris.filter((b) => b.depo_id === d.id).reduce((a, b) => a + b.stok, 0),
     }));
   const titikPosko = poskoTerakhir
