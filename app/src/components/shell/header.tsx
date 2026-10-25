@@ -32,13 +32,13 @@ export async function AreaPengguna() {
   const demo = modeDemo();
   const nama = sesi.peran === "publik" ? "Masuk" : sesi.nama;
   const keterangan =
-    sesi.peran === "publik" ? "Akses publik" : demo ? "Ganti peran (simulasi)" : PERAN_LABEL[sesi.peran];
+    sesi.peran === "publik" ? "Akses publik" : demo ? "Ganti akun" : PERAN_LABEL[sesi.peran];
 
   return (
     <>
       {demo && (
         <span className="rounded-full border border-orange/45 bg-orange/20 px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#ffd28a]">
-          Mode demo
+          Akses terbuka
         </span>
       )}
       <PemilihPeran sesi={sesi} demo={demo} unitKerja={unitKerja} nama={nama} keterangan={keterangan} />

@@ -89,11 +89,11 @@ export function PemilihPeran({
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 id="judul-peran" className="ttl">
-                {demo ? "Pilih peran (simulasi)" : "Masuk"}
+                {demo ? "Pilih akun" : "Masuk"}
               </h2>
               <p className="mt-2 text-xs text-muted">
                 {demo
-                  ? "Tahap presentasi: belum ada form login. Setiap peran memakai akun demo, jadi aturan akses di database tetap berlaku."
+                  ? "Akses terbuka: semua akun bisa dibuka tanpa kata sandi untuk melihat tampilan tiap akun. Aturan akses di database tetap berlaku. Login dengan kata sandi menyusul setelah disetujui pimpinan."
                   : "Form login belum tersedia."}
               </p>
             </div>
