@@ -35,6 +35,16 @@ Kerjakan berurutan; tiap tahap diuji dan bisa didemokan sebelum lanjut.
 - Migrasi 0005: `publik_inventaris()`, `publik_posko()`, `publik_depo()` + sakelar `pengaturan.publik_lihat_rincian`; kegiatan & data historis boleh dibaca anon.
 - "Kegiatan berikutnya" dihitung mundur ke tanggal mulai (sama dengan prototipe).
 
+**Tahap 3 (Depo & inventaris) — selesai 25 Okt 2026**
+- Halaman `/depo`: daftar unit kerja (pencarian; operator langsung ke unitnya), hero angka unit/baik/rusak/dipinjam/perlu cek/tim TD yang membuka panel rinci (Kartu | Tabel, pilihan diingat lewat cookie), chip depo, tab Isi Depo (kartu per kategori atau tabel bentuk PDF), Kelola Depo (tambah/ubah dengan tempel link Google Maps, nonaktifkan/hapus diblokir bila masih ada unit, admin bisa memulihkan), Riwayat (admin & pimpinan).
+- Edit inventaris: angka yang tidak konsisten tetap disimpan; trigger `inventaris_flags` (migrasi 0006) memberi tanda berawalan `Aturan:`; tanda dari PDF dipertahankan sampai operator menyimpan lewat form Edit.
+- Mutasi antar depo lewat RPC `mutasi_unit` (satu transaksi, hanya unit di depo, satu unit kerja, RLS tetap berlaku). Log mutasi berbunyi "memindahkan … dari … ke …" (migrasi 0007).
+- Tim TD: tambah & hapus (konfirmasi di tempat), keterangan personil posko kegiatan terakhir dari PDF.
+- Halaman Log Aktivitas: filter unit kerja & aksi, detail perubahan dalam bahasa ringkas.
+- Publik melihat halaman Depo dengan total unit saja (tanpa kondisi, tanpa tab Kelola/Riwayat, tanpa tombol ubah).
+- Panel "dipinjam" menampilkan angka belum dirinci + keterangan PDF; pencatatan & tombol Rinci menyusul di Tahap 5.
+- Diuji per peran di browser (Publik, Operator Jambi, Admin, Pimpinan); data uji sudah dikembalikan, `npm run cek-impor` tetap cocok.
+
 ## Hal terbuka untuk didiskusikan dengan tim/pimpinan
 
 - Menu Kegiatan per balai untuk operator, dan apakah operator boleh melihat data nasional (read-only).
