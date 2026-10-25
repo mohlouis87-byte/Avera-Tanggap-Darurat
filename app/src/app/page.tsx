@@ -41,7 +41,8 @@ async function IsiBeranda() {
   const [sesi, { data }] = await Promise.all([sesiSaya(), supabase.rpc("publik_ringkasan")]);
   const r = (data ?? {}) as Partial<Ringkasan>;
   const berikut = r.kegiatan_berikutnya;
-  const hariH = berikut ? hariMenuju(berikut.hari_h ?? berikut.mulai) : null;
+  // Hitung mundur ke tanggal mulai kegiatan (sama dengan prototipe Konsep 3.5)
+  const hariH = berikut ? hariMenuju(berikut.mulai) : null;
 
   return (
     <>
@@ -50,9 +51,9 @@ async function IsiBeranda() {
         <Kartu judul="Jenis" nilai={angka(r.jumlah_jenis)} satuan="jenis" sub={LABEL.sarpras} />
         <Kartu
           judul="Kegiatan berikutnya"
-          nilai={hariH === null ? "–" : `H-${angka(hariH)}`}
-          satuan={hariH === null ? "" : "hari"}
-          sub={berikut ? `${berikut.nama} · ${tanggal(berikut.hari_h ?? berikut.mulai)}` : "Belum ada kegiatan terjadwal"}
+          nilai={hariH === null ? "–" : hariH > 0 ? `H-${angka(hariH)}` : "Berlangsung"}
+          satuan={hariH !== null && hariH > 0 ? "hari" : ""}
+          sub={berikut ? `${berikut.nama} · ${tanggal(berikut.mulai)}` : "Belum ada kegiatan terjadwal"}
         />
         <Kartu judul="Depo aktif" nilai={angka(r.depo_aktif)} satuan="depo" />
       </section>
