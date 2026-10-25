@@ -8,7 +8,10 @@ import {
   alasanUnik, namaDepoPendek, WARNA_KATEGORI,
   type BarisInventaris, type Depo, type Kategori, type PerJenis,
 } from "@/lib/inventaris";
-import type { PeminjamanRingkas, Personil } from "@/lib/data/depo";
+import type { Personil } from "@/lib/data/depo";
+import { DaftarPeminjaman, type KonteksDaftar } from "@/components/peminjaman/daftar-peminjaman";
+import { FormPeminjaman, type DataFormPinjam } from "@/components/peminjaman/form-peminjaman";
+import { rinciAktif, type Peminjaman } from "@/lib/peminjaman";
 
 export const COOKIE_PANEL = "avera_tampilan_panel";
 
@@ -258,52 +261,32 @@ export function PanelCek({ k }: { k: KonteksPanel }) {
   );
 }
 
-const STATUS_PINJAM: Record<string, [string, string]> = {
-  perlu_dilengkapi: ["Perlu dilengkapi", "pil-n"],
-  aktif: ["Sedang dipinjam", "pil-y"],
-  telat: ["Lewat jatuh tempo", "pil-r"],
-  kembali: ["Sudah kembali", "pil-g"],
-};
-
-export function PanelDipinjam({ k, pinjam }: { k: KonteksPanel; pinjam: PeminjamanRingkas[] }) {
-  const hariIni = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
-  const status = (p: PeminjamanRingkas) => (p.status === "aktif" && p.rencana_kembali && p.rencana_kembali < hariIni ? "telat" : p.status);
+export function PanelDipinjam({
+  k, pinjam, form, daftar,
+}: { k: KonteksPanel; pinjam: Peminjaman[]; form?: DataFormPinjam; daftar: KonteksDaftar }) {
   const tercatat = pinjam.filter((p) => p.status !== "perlu_dilengkapi");
   const draf = pinjam.filter((p) => p.status === "perlu_dilengkapi");
   const totalDipinjam = k.rows.reduce((a, x) => a + x.dipinjam, 0);
   // Belum dirinci = angka dipinjam di inventaris − unit pada peminjaman aktif
-  const rinciAktif = (depo: string, jenis: number) =>
-    pinjam.filter((p) => p.status === "aktif").flatMap((p) => p.items).filter((i) => i.depo_id === depo && i.jenis_id === jenis).reduce((a, i) => a + i.jumlah, 0);
+  const sudah = rinciAktif(pinjam);
   const belum = k.baris
     .filter((b) => (b.dipinjam ?? 0) > 0)
-    .map((b) => ({ b, n: (b.dipinjam ?? 0) - rinciAktif(b.depo_id, b.jenis_id), x: k.rows.find((r) => r.jenis.id === b.jenis_id)! }))
+    .map((b) => ({ b, n: (b.dipinjam ?? 0) - (sudah.get(`${b.depo_id}|${b.jenis_id}`) ?? 0), x: k.rows.find((r) => r.jenis.id === b.jenis_id)! }))
     .filter((r) => r.n > 0);
   const belumN = belum.reduce((a, r) => a + r.n, 0);
-  const unitPinjam = (p: PeminjamanRingkas) => p.items.reduce((a, i) => a + i.jumlah, 0);
-  const jenisNama = (id: number) => k.rows.find((x) => x.jenis.id === id)?.jenis.nama ?? `Jenis ${id}`;
-  const depoNama = (id: string) => namaDepoPendek(k.depo.find((d) => d.id === id)?.nama ?? id);
+  const drafUntuk = (depo: string, jenis: number) => draf.filter((p) => p.items.some((i) => i.depo_id === depo && i.jenis_id === jenis));
 
   return (
     <Cangkang
       k={k} eyebrow="Peminjaman" judul={`${angka(totalDipinjam)} unit sedang dipinjam`}
       cap={`${angka(totalDipinjam - belumN)} unit tercatat rinci${belumN ? ` · ${angka(belumN)} unit belum dirinci (dari data impor PDF)` : ""}`}
-      tombol={<Link href="/peminjaman" className="btn btn-sm">Rekap semua →</Link>}
+      tombol={<>
+        {form && <FormPeminjaman data={form} mode="baru" label="+ Catat peminjaman" />}
+        <Link href={`/peminjaman?st=semua${form ? `&u=${form.unitId}` : ""}`} className="btn btn-sm">Rekap →</Link>
+      </>}
     >
-      {tercatat.length ? (
-        <div className="overflow-x-auto">
-          <table className="tabel">
-            <thead><tr><th>Peminjam</th><th>Lokasi</th><th className="angka">Unit</th><th>Tanggal</th><th>Status</th></tr></thead>
-            <tbody>{tercatat.map((p) => (
-              <tr key={p.id}>
-                <td><b>{p.peminjam}</b></td><td>{p.lokasi ?? "–"}</td><td className="angka">{angka(unitPinjam(p))} unit</td>
-                <td className="tnum">{p.tgl_pinjam ?? "–"} → {p.tgl_kembali ?? p.rencana_kembali ?? "–"}</td>
-                <td><span className={`pil ${STATUS_PINJAM[status(p)][1]}`}>{STATUS_PINJAM[status(p)][0]}</span></td>
-              </tr>
-            ))}</tbody>
-          </table>
-        </div>
-      ) : (
-        <div className="kosong">Belum ada peminjaman yang dirinci. Pencatatan & tombol Rinci tersedia di Tahap 5 (menu Peminjaman).</div>
+      {tercatat.length ? <DaftarPeminjaman pinjam={tercatat} k={daftar} /> : (
+        <div className="kosong">Belum ada peminjaman yang dirinci.{form ? " Catat peminjaman baru, atau lengkapi/rinci angka dari PDF di bawah." : ""}</div>
       )}
       {belum.length > 0 && (
         <details open={!tercatat.length} className="grid gap-2">
@@ -312,21 +295,41 @@ export function PanelDipinjam({ k, pinjam }: { k: KonteksPanel; pinjam: Peminjam
           </summary>
           <div className="mt-2 overflow-x-auto">
             <table className="tabel">
-              <thead><tr><th>Jenis</th><th>Depo</th><th className="angka">Belum dirinci (unit)</th><th>Keterangan dari PDF</th></tr></thead>
-              <tbody>{belum.map(({ b, n, x }) => (
-                <tr key={b.depo_id + b.jenis_id}>
-                  <td><span className="inline-flex items-center gap-2"><IkonSarpras ikon={x.jenis.ikon} ukuran="xs" />{x.jenis.nama}</span></td>
-                  <td>{depoNama(b.depo_id)}</td><td className="angka">{angka(n)}</td>
-                  <td className="whitespace-pre-line">{b.keterangan ?? "–"}</td>
-                </tr>
-              ))}</tbody>
+              <thead><tr><th>Jenis</th><th>Depo</th><th className="angka">Belum dirinci (unit)</th><th>Keterangan dari PDF</th><th>Draf dari PDF</th>{form && <th />}</tr></thead>
+              <tbody>{belum.map(({ b, n, x }) => {
+                const ds = drafUntuk(b.depo_id, b.jenis_id);
+                return (
+                  <tr key={b.depo_id + b.jenis_id}>
+                    <td><span className="inline-flex items-center gap-2"><IkonSarpras ikon={x.jenis.ikon} ukuran="xs" />{x.jenis.nama}</span></td>
+                    <td>{namaDepoPendek(k.depo.find((d) => d.id === b.depo_id)?.nama ?? b.depo_id)}</td>
+                    <td className="angka">{angka(n)}</td>
+                    <td className="whitespace-pre-line text-[11.5px]">{b.keterangan ?? "–"}</td>
+                    <td className="text-[11.5px]">
+                      {ds.length ? ds.map((p) => (
+                        <div key={p.id} className="flex flex-wrap items-center gap-1.5 py-0.5">
+                          <span>{p.peminjam} · {angka(p.items.reduce((a, i) => a + i.jumlah, 0))} unit</span>
+                          {form && (
+                            <FormPeminjaman
+                              data={form} mode="rinci" label="Lengkapi" kelasTombol="btn btn-sm"
+                              draf={{ id: p.id, peminjam: p.peminjam, keterangan_asli: p.keterangan_asli, catatan: p.catatan, items: p.items.map((i) => ({ depo_id: i.depo_id, jenis_id: i.jenis_id, jumlah: i.jumlah })) }}
+                            />
+                          )}
+                        </div>
+                      )) : <span className="text-muted">–</span>}
+                    </td>
+                    {form && (
+                      <td>
+                        <FormPeminjaman data={form} mode="rinci" label="Rinci" kelasTombol="btn btn-sm" awal={{ depo_id: b.depo_id, jenis_id: b.jenis_id, jumlah: n }} />
+                      </td>
+                    )}
+                  </tr>
+                );
+              })}</tbody>
             </table>
           </div>
-          {draf.length > 0 && (
-            <p className="m-0 mt-2 text-xs text-muted">
-              {draf.length} draf peminjaman sudah dibuat dari keterangan PDF ({draf.map((d) => `${d.peminjam}: ${angka(unitPinjam(d))} unit ${d.items.map((i) => jenisNama(i.jenis_id)).join(", ")}`).slice(0, 3).join("; ")}{draf.length > 3 ? "; …" : ""}) dan menunggu dilengkapi.
-            </p>
-          )}
+          <p className="m-0 mt-2 text-xs text-muted">
+            <b>Lengkapi</b> = isi data peminjaman dari draf yang sudah dibaca dari keterangan PDF. <b>Rinci</b> = buat catatan peminjaman baru dari angka PDF. Keduanya tidak mengurangi stok lagi.
+          </p>
         </details>
       )}
     </Cangkang>

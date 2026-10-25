@@ -2,7 +2,7 @@
 
 import { cookies } from "next/headers";
 
-const NAMA_BOLEH = ["avera_tampilan_panel", "avera_tampilan_isi"];
+const NAMA_BOLEH = ["avera_tampilan_panel", "avera_tampilan_isi", "avera_tampilan_pinjam"];
 
 // Ingat pilihan Kartu | Tabel per bagian halaman (setahun).
 export async function simpanTampilan(nama: string, nilai: "kartu" | "tabel") {

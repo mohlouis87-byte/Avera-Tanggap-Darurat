@@ -51,6 +51,14 @@ Kerjakan berurutan; tiap tahap diuji dan bisa didemokan sebelum lanjut.
 - Publik: jumlah unit & jumlah unit kerja saja.
 - Komponen `PetaTitik` (Leaflet) siap dipakai ulang untuk Beranda & posko; URL tile dari `NEXT_PUBLIC_MAP_TILE_URL`.
 
+**Tahap 5 (Peminjaman) — selesai 25 Okt 2026**
+- RPC `simpan_peminjaman` & `tandai_kembali` (migrasi 0008), SECURITY INVOKER sehingga RLS berlaku. Catat baru mengurangi unit di depo; Rinci / Lengkapi draf PDF tidak mengubah stok (dibatasi angka belum dirinci); kembali memindahkan unit ke depo dan memperbarui kondisi (RR/RB).
+- Form catat/rinci: beberapa baris depo × jenis × jumlah dengan ketersediaan langsung, personil Tim TD, kegiatan terdaftar atau "bencana/lainnya" + rujukan SITABA, unggah surat/BAST ke bucket privat `dokumen` (`{unit}/{id}/…`), dibuka lewat tautan bertanda tangan 10 menit.
+- Halaman `/peminjaman`: ringkasan (berjalan, lewat jatuh tempo, sudah kembali, draf, unit dipinjam), filter status / unit kerja / kegiatan, Kartu | Tabel, detail per baris. Bawaan filter "Sedang dipinjam" agar 222 draf PDF tidak menenggelamkan daftar (tab "Perlu dilengkapi").
+- Panel "dipinjam" di Depo: + Catat peminjaman, Lengkapi draf, Rinci angka PDF.
+- Diuji sebagai Operator Jambi & Admin (lengkapi draf, catat baru + unggah BAST, lewat jatuh tempo, kembali dengan 1 RR); data uji & berkas sudah dihapus.
+- Catatan pengembangan: menambah fungsi ke file lewat perintah shell kadang tidak terbaca server dev (Turbopack); restart `npm run dev` bila muncul "… is not a function".
+
 ## Hal terbuka untuk didiskusikan dengan tim/pimpinan
 
 - Menu Kegiatan per balai untuk operator, dan apakah operator boleh melihat data nasional (read-only).

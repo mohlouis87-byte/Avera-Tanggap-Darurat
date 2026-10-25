@@ -135,3 +135,28 @@ export async function poskoBertugas(sesi: Sesi, jenisId: number) {
   }
   return hasil.map((p) => ({ ...p, kegiatan: namaKeg.get(p.kegiatan_id)! }));
 }
+
+// Peminjaman lengkap (rekap & detail). RLS: operator hanya unitnya.
+export async function muatPeminjamanLengkap(opsi: { unit?: string } = {}) {
+  const db = await createClient();
+  let q = db
+    .from("peminjaman")
+    .select(`id, unit_id, peminjam, pic, no_hp_pic, kegiatan_id, kegiatan_lain, rujukan_kejadian, lokasi, tgl_pinjam,
+      rencana_kembali, tgl_kembali, no_surat, dokumen_path, kondisi_pinjam, kondisi_kembali, catatan, keterangan_asli, sumber, status,
+      items:peminjaman_item(depo_id, jenis_id, jumlah, kembali_rusak_ringan, kembali_rusak_berat),
+      personil:peminjaman_personil(personil:personil_id(id, nama, peran, no_hp)),
+      kegiatan:kegiatan_id(nama)`)
+    .order("tgl_pinjam", { ascending: false, nullsFirst: false })
+    .order("dibuat_pada", { ascending: false })
+    .range(0, 1999);
+  if (opsi.unit) q = q.eq("unit_id", opsi.unit);
+  const { data, error } = await q;
+  if (error) throw new Error(`peminjaman: ${error.message}`);
+  return (data ?? []) as unknown as import("@/lib/peminjaman").Peminjaman[];
+}
+
+export async function muatKegiatan() {
+  const db = await createClient();
+  return semua<{ id: string; nama: string; status: string }>(
+    () => db.from("kegiatan").select("id, nama, status").order("mulai", { ascending: false }), "kegiatan");
+}

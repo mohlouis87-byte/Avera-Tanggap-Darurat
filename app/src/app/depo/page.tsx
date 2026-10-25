@@ -11,8 +11,9 @@ import {
 import { DaftarLog } from "@/components/log-list";
 import type { Tampilan } from "@/components/pilih-tampilan";
 import {
-  muatInventaris, muatLog, muatPeminjaman, muatPersonil, personilPoskoTerakhir, terakhirDiubah,
+  muatInventaris, muatKegiatan, muatLog, muatPeminjamanLengkap, muatPersonil, personilPoskoTerakhir, terakhirDiubah,
 } from "@/lib/data/depo";
+import { bentukDataForm } from "@/components/peminjaman/data-form";
 import { angka } from "@/lib/format";
 import { namaDepoPendek, namaUnit, perJenis, ringkas } from "@/lib/inventaris";
 import { LABEL_SUMBER_KOORDINAT } from "@/lib/koordinat";
@@ -20,7 +21,7 @@ import type { Sesi } from "@/lib/sesi";
 
 export const metadata: Metadata = { title: "Depo" };
 
-type Param = { u?: string; d?: string; p?: string; t?: string };
+type Param = { u?: string; d?: string; p?: string; t?: string; buka?: string };
 const PANEL = ["unit", "baik", "rusak", "dipinjam", "cek", "tim"] as const;
 type Panel = (typeof PANEL)[number];
 
@@ -61,11 +62,12 @@ async function Depo({ sesi, searchParams }: { sesi: Sesi; searchParams: PageProp
 
   const url = (ubah: Partial<Param>) => {
     const q = new URLSearchParams();
-    const v = { u: unit.id, d: depoPilih, p: panel ?? undefined, t: tab, ...ubah };
+    const v = { u: unit.id, d: depoPilih, p: panel ?? undefined, t: tab, buka: sp.buka, ...ubah };
     if (v.u && !operator) q.set("u", v.u);
     if (v.d && v.d !== "semua") q.set("d", v.d);
     if (v.p) q.set("p", v.p);
     if (v.t && v.t !== "isi") q.set("t", v.t);
+    if (v.buka) q.set("buka", v.buka);
     const s = q.toString();
     return `/depo${s ? `?${s}` : ""}`;
   };
@@ -76,10 +78,11 @@ async function Depo({ sesi, searchParams }: { sesi: Sesi; searchParams: PageProp
   const rowsIsi = depoPilih === "semua" ? rowsUnit : perJenis(data.jenis, data.baris, new Set([depoPilih]), aktifUnit);
 
   // Data tambahan hanya untuk pengguna login
-  const [tim, poskoTim, pinjam, ubahTerakhir, riwayat] = await Promise.all([
+  const [tim, poskoTim, pinjam, kegiatan, ubahTerakhir, riwayat] = await Promise.all([
     rinci ? muatPersonil(unit.id) : Promise.resolve([]),
     rinci && panel === "tim" ? personilPoskoTerakhir(unit.id) : Promise.resolve(null),
-    rinci && panel === "dipinjam" ? muatPeminjaman(unit.id) : Promise.resolve([]),
+    rinci && panel === "dipinjam" ? muatPeminjamanLengkap({ unit: unit.id }) : Promise.resolve([]),
+    rinci && panel === "dipinjam" && bolehUbah ? muatKegiatan() : Promise.resolve([]),
     rinci ? terakhirDiubah(unit.id) : Promise.resolve(null),
     tab === "riwayat" ? muatLog({ unit: unit.id, batas: 100 }) : Promise.resolve([]),
   ]);
@@ -148,7 +151,22 @@ async function Depo({ sesi, searchParams }: { sesi: Sesi; searchParams: PageProp
         {panel === "unit" && <PanelUnit k={k} />}
         {rinci && panel === "baik" && <PanelBaik k={k} />}
         {rinci && panel === "rusak" && <PanelRusak k={k} />}
-        {rinci && panel === "dipinjam" && <PanelDipinjam k={k} pinjam={pinjam} />}
+        {rinci && panel === "dipinjam" && (
+          <PanelDipinjam
+            k={k}
+            pinjam={pinjam}
+            form={bolehUbah ? bentukDataForm(data, unit.id, pinjam, tim, kegiatan) : undefined}
+            daftar={{
+              tampilan: tampilanPanel,
+              namaJenis: Object.fromEntries(data.jenis.map((j) => [j.id, j.nama])),
+              namaDepo: Object.fromEntries(data.depo.map((d) => [d.id, d.nama])),
+              bolehUbah: () => bolehUbah,
+              dataForm: () => (bolehUbah ? bentukDataForm(data, unit.id, pinjam, tim, kegiatan) : undefined),
+              bukaId: sp.buka,
+              hrefBuka: (id) => url({ buka: id ?? undefined }),
+            }}
+          />
+        )}
         {rinci && panel === "cek" && <PanelCek k={k} />}
         {rinci && panel === "tim" && <PanelTim k={k} unitId={unit.id} tim={tim} posko={poskoTim} />}
 
