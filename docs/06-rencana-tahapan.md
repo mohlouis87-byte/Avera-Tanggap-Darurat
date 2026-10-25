@@ -45,6 +45,12 @@ Kerjakan berurutan; tiap tahap diuji dan bisa didemokan sebelum lanjut.
 - Panel "dipinjam" menampilkan angka belum dirinci + keterangan PDF; pencatatan & tombol Rinci menyusul di Tahap 5.
 - Diuji per peran di browser (Publik, Operator Jambi, Admin, Pimpinan); data uji sudah dikembalikan, `npm run cek-impor` tetap cocok.
 
+**Tahap 4 (Sarpras per jenis) — selesai 25 Okt 2026**
+- Halaman `/sarpras?j=<id>`: pemilih jenis berupa chip ikon per kategori; hero nasional (unit, siap pakai, dipinjam, unit kerja, perlu cek, pil kondisi); peta sebaran Leaflet + OSM (titik per depo berukuran sesuai jumlah, judul skala "Jumlah [jenis] (unit)", Depo Pusat oranye); peringkat unit kerja dengan rincian buka-tutup dan tautan ke Depo; keterangan pinjam-pakai per unit kerja; "Dipakai di posko" untuk kegiatan yang belum selesai.
+- Admin: "+ Jenis baru" (nama + kategori, ikon sementara kotak putus-putus, langsung muncul di semua depo dengan 0 unit).
+- Publik: jumlah unit & jumlah unit kerja saja.
+- Komponen `PetaTitik` (Leaflet) siap dipakai ulang untuk Beranda & posko; URL tile dari `NEXT_PUBLIC_MAP_TILE_URL`.
+
 ## Hal terbuka untuk didiskusikan dengan tim/pimpinan
 
 - Menu Kegiatan per balai untuk operator, dan apakah operator boleh melihat data nasional (read-only).

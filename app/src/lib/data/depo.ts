@@ -112,3 +112,26 @@ export async function muatLog(opsi: { unit?: string; aksi?: string; batas?: numb
   if (opsi.aksi) q = q.eq("aksi", opsi.aksi);
   return semua<LogAktivitas>(() => q, "log_aktivitas");
 }
+
+// Posko kegiatan yang belum selesai yang memakai jenis tertentu (catatan "Dipakai di posko" di halaman Sarpras)
+export async function poskoBertugas(sesi: Sesi, jenisId: number) {
+  const db = await createClient();
+  const kegiatan = await semua<{ id: string; nama: string }>(
+    () => db.from("kegiatan").select("id, nama").neq("status", "Selesai"), "kegiatan");
+  if (!kegiatan.length) return [];
+  const namaKeg = new Map(kegiatan.map((k) => [k.id, k.nama]));
+  type Baris = { id: string; nama: string; unit_id: string; kegiatan_id: string; jumlah: number };
+  let hasil: Baris[];
+  if (sesi.peran === "publik") {
+    const ps = await semua<{ id: string; nama: string; unit_id: string; kegiatan_id: string; armada: Record<string, number> }>(
+      () => db.rpc("publik_posko"), "publik_posko");
+    hasil = ps.filter((p) => namaKeg.has(p.kegiatan_id) && p.armada[String(jenisId)])
+      .map((p) => ({ id: p.id, nama: p.nama, unit_id: p.unit_id, kegiatan_id: p.kegiatan_id, jumlah: p.armada[String(jenisId)] }));
+  } else {
+    const ps = await semua<{ id: string; nama: string; unit_id: string; kegiatan_id: string; posko_armada: { jumlah: number }[] }>(
+      () => db.from("posko").select("id, nama, unit_id, kegiatan_id, posko_armada!inner(jumlah)")
+        .in("kegiatan_id", [...namaKeg.keys()]).eq("posko_armada.jenis_id", jenisId), "posko");
+    hasil = ps.map((p) => ({ id: p.id, nama: p.nama, unit_id: p.unit_id, kegiatan_id: p.kegiatan_id, jumlah: p.posko_armada.reduce((a, x) => a + x.jumlah, 0) }));
+  }
+  return hasil.map((p) => ({ ...p, kegiatan: namaKeg.get(p.kegiatan_id)! }));
+}

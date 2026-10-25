@@ -30,6 +30,8 @@ src/proxy.ts        penyegar sesi Supabase (Next.js 16: pengganti middleware)
 
 Database: `../supabase/migrations/` (0001 skema, 0002 RLS, 0003 log aktivitas & storage).
 
+> Catatan: jangan menjalankan `npm run build` saat `npm run dev` masih berjalan (keduanya memakai folder `.next`); matikan server dev dulu.
+
 ## Impor data awal (Tahap 2)
 
 ```
