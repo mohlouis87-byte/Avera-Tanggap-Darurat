@@ -121,6 +121,34 @@ body {
   font-size: 11.5px;
 }
 
+/* ===== Sidebar diciutkan (ikon saja), layar lebar ===== */
+@media (min-width: 901px) {
+  body > div.grid {
+    transition: grid-template-columns 0.2s ease;
+  }
+  html[data-sidebar="ciut"] body > div.grid {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  html[data-sidebar="ciut"] aside[aria-label="Menu"] {
+    padding-inline: 8px;
+  }
+  html[data-sidebar="ciut"] aside[aria-label="Menu"] .sb-teks,
+  html[data-sidebar="ciut"] aside[aria-label="Menu"] .sb-gembok {
+    display: none;
+  }
+  html[data-sidebar="ciut"] aside[aria-label="Menu"] .sb-kepala {
+    justify-content: center;
+    padding-left: 0;
+  }
+  html[data-sidebar="ciut"] aside[aria-label="Menu"] .sb-menu {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  html[data-sidebar="ciut"] .sb-panah {
+    transform: rotate(180deg);
+  }
+}
+
 /* ===== Laporan: halaman cetak 16:9 landscape (docs/03) ===== */
 .hal + .hal,
 .hal-pemisah + .hal {

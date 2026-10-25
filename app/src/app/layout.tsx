@@ -21,7 +21,12 @@ export const metadata: Metadata = {
 // Kerangka (header, sidebar) dirender statis; bagian yang membaca sesi menyusul di balik <Suspense>.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${poppins.variable} antialiased`}>
+    // suppressHydrationWarning: atribut data-sidebar dipasang skrip di bawah sebelum React aktif
+    <html lang="id" className={`${poppins.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Pulihkan pilihan sidebar diciutkan sebelum halaman tampil (tanpa kedip) */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("avera_sidebar")==="ciut")document.documentElement.dataset.sidebar="ciut"}catch(e){}` }} />
+      </head>
       <body className="min-h-screen">
         <Header>
           <Suspense fallback={<AreaPenggunaMemuat />}>
