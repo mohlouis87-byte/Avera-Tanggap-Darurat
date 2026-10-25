@@ -59,7 +59,7 @@ async function Sarpras({ sesi, searchParams }: { sesi: Sesi; searchParams: PageP
       return {
         id: d.id, nama: d.nama, sub: u && u.tipe !== "pusat" ? u.nama : undefined, lat: d.lat!, lng: d.lng!,
         nilai: data.baris.find((b) => b.depo_id === d.id && b.jenis_id === jenis.id)?.stok ?? 0,
-        satuan: "unit", warna: u?.tipe === "pusat" ? "#f39c12" : undefined, jari: 4.5, ikutSkala: false,
+        satuan: "unit", warna: u?.tipe === "pusat" ? "#f39c12" : undefined, jari: 4.5, ikutSkala: false, ikon: jenis.ikon,
       };
     })
     .filter((t) => t.nilai > 0); // depo tanpa unit jenis ini tidak ditampilkan
@@ -132,8 +132,8 @@ async function Sarpras({ sesi, searchParams }: { sesi: Sesi; searchParams: PageP
               judulSkala={`Sebaran ${jenis.nama}`}
               catatan={
                 <>
-                  <span className="inline-flex items-center gap-1.5"><i className="inline-block size-2.5 rounded-full bg-blue" />Depo BPBPK</span>
-                  {titik.some((t) => t.warna) && <span className="inline-flex items-center gap-1.5"><i className="inline-block size-2.5 rounded-full bg-orange" />Depo Pusat Bekasi</span>}                </>
+                  <span className="inline-flex items-center gap-1.5"><i className="inline-block size-3 rounded-[4px] border-2 border-blue bg-white" />Depo BPBPK</span>
+                  {titik.some((t) => t.warna) && <span className="inline-flex items-center gap-1.5"><i className="inline-block size-3 rounded-[4px] border-2 border-orange bg-white" />Depo Pusat Bekasi</span>}                </>
               }
             />
             <p className="m-0 text-[11.5px] text-muted">

@@ -3,6 +3,7 @@
 import "leaflet/dist/leaflet.css";
 import { useEffect, useRef } from "react";
 import type { Map as PetaLeaflet } from "leaflet";
+import { IKON_BAWAAN } from "@/lib/ikon-data";
 
 export type Titik = {
   id: string;
@@ -15,6 +16,7 @@ export type Titik = {
   warna?: string; // default biru
   jari?: number; // ukuran tetap (mis. titik posko); tanpa ini ukuran mengikuti nilai
   ikutSkala?: boolean; // false = tidak dihitung untuk skala/legenda
+  ikon?: string | null; // kunci ikon jenis (IKON_BAWAAN); bila ada, titik digambar sebagai ikon berbingkai warna
 };
 
 const URL_TILE = process.env.NEXT_PUBLIC_MAP_TILE_URL || "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
@@ -57,10 +59,25 @@ export function PetaTitik({
         L.tileLayer(URL_TILE, { attribution: ATRIBUSI, maxZoom: 18 }).addTo(peta.current);
       }
       const m = peta.current;
-      m.eachLayer((l) => { if (l instanceof L.CircleMarker) m.removeLayer(l); });
+      m.eachLayer((l) => { if (l instanceof L.CircleMarker || l instanceof L.Marker) m.removeLayer(l); });
       const r = (t: Titik) => t.jari ?? jari(t.nilai);
       const urut = [...titik].sort((a, b) => r(b) - r(a)); // titik kecil digambar terakhir (di atas)
+      const tooltip = (t: Titik) =>
+        `<b>${esc(t.nama)}</b>${t.sub ? `<br><span style="color:#6b7487">${esc(t.sub)}</span>` : ""}<br>${t.nilai.toLocaleString("id-ID")} ${esc(t.satuan)}`;
       for (const t of urut) {
+        const svg = t.ikon ? IKON_BAWAAN[t.ikon] : undefined;
+        if (svg) {
+          // SVG statis dari ikon-data.ts (bukan masukan pengguna)
+          L.marker([t.lat, t.lng], {
+            icon: L.divIcon({ className: "titik-ikon", html: `<span style="border-color:${t.warna ?? "#2f6fe4"}">${svg}</span>`, iconSize: [34, 24], iconAnchor: [17, 12] }),
+            riseOnHover: true,
+            alt: t.nama,
+          })
+            .bindTooltip(tooltip(t), { direction: "top", offset: [0, -12] })
+            .on("click", () => pilih.current?.(t))
+            .addTo(m);
+          continue;
+        }
         L.circleMarker([t.lat, t.lng], {
           radius: t.jari ?? jari(t.nilai),
           color: "#fff",
@@ -69,10 +86,7 @@ export function PetaTitik({
           fillColor: t.nilai > 0 || t.jari !== undefined ? (t.warna ?? "#2f6fe4") : "#b4bccb",
           fillOpacity: 0.85,
         })
-          .bindTooltip(
-            `<b>${esc(t.nama)}</b>${t.sub ? `<br><span style="color:#6b7487">${esc(t.sub)}</span>` : ""}<br>${t.nilai.toLocaleString("id-ID")} ${esc(t.satuan)}`,
-            { direction: "top" },
-          )
+          .bindTooltip(tooltip(t), { direction: "top" })
           .on("click", () => pilih.current?.(t))
           .addTo(m);
       }
