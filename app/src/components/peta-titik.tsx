@@ -65,7 +65,8 @@ export function PetaTitik({
           radius: t.jari ?? jari(t.nilai),
           color: "#fff",
           weight: 1.5,
-          fillColor: t.nilai > 0 ? (t.warna ?? "#2f6fe4") : "#b4bccb",
+          // abu-abu untuk nilai 0 hanya pada titik berskala; titik ukuran tetap selalu memakai warnanya
+          fillColor: t.nilai > 0 || t.jari !== undefined ? (t.warna ?? "#2f6fe4") : "#b4bccb",
           fillOpacity: 0.85,
         })
           .bindTooltip(

@@ -89,7 +89,8 @@ async function IsiBeranda({ searchParams }: { searchParams: PageProps<"/">["sear
       sub: tipeUnit.get(d.unit_id)?.tipe === "pusat" ? undefined : tipeUnit.get(d.unit_id)?.nama,
       lat: d.lat!, lng: d.lng!, satuan: "unit", warna: "#f39c12", jari: 4.5, ikutSkala: false,
       nilai: data.baris.filter((b) => b.depo_id === d.id).reduce((a, b) => a + b.stok, 0),
-    }));
+    }))
+    .filter((t) => t.nilai > 0); // depo tanpa unit tidak ditampilkan
   const titikPosko = poskoTerakhir
     .filter((p) => p.lat !== null && p.lng !== null)
     .map((p) => ({ id: `posko-${p.id}`, nama: p.nama, sub: p.provinsi ?? undefined, lat: p.lat!, lng: p.lng!, nilai: p.pria + p.wanita, satuan: "orang pemanfaat", warna: "#c8452f", jari: 4.5, ikutSkala: false }));
