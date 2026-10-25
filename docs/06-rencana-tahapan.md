@@ -87,6 +87,11 @@ Kerjakan berurutan; tiap tahap diuji dan bisa didemokan sebelum lanjut.
 - Aksesibilitas: semua input berlabel, tombol/tautan bernama, gambar ber-alt, satu h1 per halaman, `lang="id"`, fokus keyboard terlihat.
 - Halaman cetak: sidebar disembunyikan lewat kelas `body.mode-cetak` (bukan `:has()`), agar tidak ikut tersembunyi di halaman lain.
 
+**Penyempurnaan setelah Tahap 9 (26 Okt 2026)**
+- Peta Beranda & Sarpras: titik depo berukuran tetap (sama dengan posko); depo tanpa unit tidak ditampilkan. Peta Sarpras memakai ikon jenis yang dipilih (polos, tanpa bingkai).
+- Sidebar bisa diciutkan menjadi ikon saja (layar ≥ 901px), pilihan diingat di browser (`localStorage avera_sidebar`).
+- **Versi HP ditutup sementara**: di layar < 768px hanya tampil pesan "Versi HP sedang disiapkan" (`components/shell/layar-hp.tsx`). Fokus ke desktop sampai disetujui pimpinan; untuk membuka lagi hapus `<LayarHp />` di `app/layout.tsx` dan aturan `.layar-hp` di `globals.css`. Tablet (≥ 768px) tetap tampil.
+
 ## Hal terbuka untuk didiskusikan dengan tim/pimpinan
 
 - Menu Kegiatan per balai untuk operator, dan apakah operator boleh melihat data nasional (read-only).

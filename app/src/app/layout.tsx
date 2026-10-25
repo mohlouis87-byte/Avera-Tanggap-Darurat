@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Poppins } from "next/font/google";
 import { Header, AreaPengguna, AreaPenggunaMemuat } from "@/components/shell/header";
+import { LayarHp } from "@/components/shell/layar-hp";
 import { Sidebar, SidebarKerangka } from "@/components/shell/sidebar";
 import { LABEL } from "@/lib/label";
 import { sesiSaya } from "@/lib/sesi";
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("avera_sidebar")==="ciut")document.documentElement.dataset.sidebar="ciut"}catch(e){}` }} />
       </head>
       <body className="min-h-screen">
+        <LayarHp />
         <Header>
           <Suspense fallback={<AreaPenggunaMemuat />}>
             <AreaPengguna />
