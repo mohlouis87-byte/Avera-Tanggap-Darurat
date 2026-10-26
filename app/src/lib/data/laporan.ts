@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { muatInventaris } from "@/lib/data/depo";
 import { muatHarian, muatTrenMudik } from "@/lib/data/beranda";
+import { muatTrenTitik } from "@/lib/data/kegiatan";
 import { namaUnit, perJenis } from "@/lib/inventaris";
 import type { DataLaporan, DataLaporanInventaris, DataLaporanKegiatan } from "@/lib/laporan";
 import type { Sesi } from "@/lib/sesi";
@@ -39,9 +40,11 @@ export async function susunLaporanKegiatan(sesi: Sesi, kegiatanId: string, unitI
   ]);
   if (!keg) return null;
   const nasional = !unitId;
-  const [harian, tren] = await Promise.all([
+  const mudik = nasional && keg.jenis === "Mudik Lebaran";
+  const [harian, tren, trenTitik] = await Promise.all([
     nasional ? muatHarian(kegiatanId) : Promise.resolve([]),
-    nasional && keg.jenis === "Mudik Lebaran" ? muatTrenMudik() : Promise.resolve([]),
+    mudik ? muatTrenMudik() : Promise.resolve([]),
+    mudik ? muatTrenTitik() : Promise.resolve([]),
   ]);
   const unitMap = new Map(data.unitKerja.map((u) => [u.id, u]));
   type Raw = {
@@ -72,6 +75,7 @@ export async function susunLaporanKegiatan(sesi: Sesi, kegiatanId: string, unitI
     })),
     harian,
     tren,
+    trenTitik,
     rekapSarpras: unitRekap.map((u) => {
       const ids = new Set(depoHidup.filter((d) => d.unit_id === u.id).map((d) => d.id));
       return { unit_id: u.id, nama: namaUnit(u), stok: Object.fromEntries(perJenis(data.jenis, data.baris, ids).map((x) => [String(x.jenis.id), x.stok])) };

@@ -37,7 +37,7 @@ async function Cetak({ sesi, searchParams }: { sesi: Sesi; searchParams: PagePro
   const urlFoto = await tautanFotoLaporan(d);
 
   return (
-    <div className="lembar-cetak grid gap-3">
+    <div className="lembar-cetak grid gap-4">
       <ModeCetak />
       <div className="cetak-sembunyi panel flex flex-wrap items-center justify-between gap-3">
         <div className="text-xs text-muted">
@@ -49,7 +49,7 @@ async function Cetak({ sesi, searchParams }: { sesi: Sesi; searchParams: PagePro
           <TombolCetak />
         </div>
       </div>
-      <Sampul d={d} final={final ? { nama: final.difinalkan_nama, pada: final.difinalkan_pada } : undefined} />
+      <Sampul d={d} urlFoto={urlFoto} final={final ? { nama: final.difinalkan_nama, pada: final.difinalkan_pada } : undefined} />
       <IsiLaporan d={d} urlFoto={urlFoto} />
     </div>
   );

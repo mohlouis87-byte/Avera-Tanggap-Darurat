@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HalamanMenu, JudulHalaman } from "@/components/halaman";
 import { IsiLaporan } from "@/components/laporan/isi";
+import { Pratinjau } from "@/components/laporan/pratinjau";
 import { TombolFinal } from "@/components/laporan/tombol";
 import { muatKegiatanBeranda } from "@/lib/data/beranda";
 import { muatInventaris } from "@/lib/data/depo";
@@ -97,7 +98,7 @@ async function Laporan({ sesi, searchParams }: { sesi: Sesi; searchParams: PageP
           </section>
         )}
 
-        {d ? <IsiLaporan d={d} urlFoto={urlFoto} /> : <div className="kosong">Belum ada kegiatan.</div>}
+        {d ? <Pratinjau><IsiLaporan d={d} urlFoto={urlFoto} /></Pratinjau> : <div className="kosong">Belum ada kegiatan.</div>}
       </div>
     </>
   );
