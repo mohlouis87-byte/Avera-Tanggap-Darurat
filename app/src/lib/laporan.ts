@@ -37,6 +37,18 @@ export type DataLaporanInventaris = {
 
 export type DataLaporan = DataLaporanKegiatan | DataLaporanInventaris;
 
+// Export gabungan: inventaris + semua kegiatan yang punya data posko dalam satu PDF (urutan seperti PDF sumber).
+// Tidak difinalkan sendiri; tiap bagian memakai versi Final-nya bila sudah ada.
+export type DataLaporanLengkap = {
+  dibuat: string;
+  cakupan: { unit_id: string | null; nama: string | null };
+  inventaris: DataLaporanInventaris;
+  kegiatan: DataLaporanKegiatan[];
+};
+
+export const judulLengkap = (d: DataLaporanLengkap) =>
+  `Laporan Tanggap Darurat Cipta Karya ${new Date(d.dibuat).getFullYear()}${d.cakupan.nama ? ` - ${d.cakupan.nama}` : ""}`;
+
 export const totalPosko = (p: Pick<PoskoLaporan, "pria" | "wanita">) => p.pria + p.wanita;
 export const unitPosko = (p: Pick<PoskoLaporan, "armada">) => Object.values(p.armada).reduce((a, b) => a + b, 0);
 

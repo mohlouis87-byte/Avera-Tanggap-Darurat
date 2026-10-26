@@ -239,6 +239,10 @@ body.mode-cetak main {
     padding: 0.55in 0.65in !important;
     min-height: 7.7in;
   }
+  /* Sampul kegiatan di tengah export gabungan: tetap mulai di halaman baru */
+  .hal-sampul.hal-pembatas {
+    break-before: page;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

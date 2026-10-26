@@ -65,6 +65,10 @@ async function Laporan({ sesi, searchParams }: { sesi: Sesi; searchParams: PageP
             </label>
           )}
           <button type="submit" className="btn">Tampilkan</button>
+          {/* Export gabungan: inventaris + semua kegiatan dalam satu PDF (seperti PDF sumber hal. 1 s.d. akhir) */}
+          <Link href={`/laporan/cetak?${new URLSearchParams({ j: "semua", ...(unitId && sesi.peran !== "operator" ? { u: unitId } : {}) })}`} target="_blank" className="btn btn-pri ml-auto">
+            Export semua ke PDF ↗
+          </Link>
         </form>
 
         {d && (

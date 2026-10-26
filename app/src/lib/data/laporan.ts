@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { muatInventaris } from "@/lib/data/depo";
 import { muatHarian, muatTrenMudik } from "@/lib/data/beranda";
 import { namaUnit, perJenis } from "@/lib/inventaris";
-import type { DataLaporan, DataLaporanInventaris, DataLaporanKegiatan } from "@/lib/laporan";
+import type { DataLaporan, DataLaporanInventaris, DataLaporanKegiatan, DataLaporanLengkap } from "@/lib/laporan";
 import type { Sesi } from "@/lib/sesi";
 
 const TGL = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -102,7 +102,22 @@ export async function susunLaporanInventaris(sesi: Sesi, unitId: string | null):
   };
 }
 
-export type LaporanFinal = { id: string; judul: string; snapshot: DataLaporan; difinalkan_nama: string | null; difinalkan_pada: string };
+// Export gabungan: inventaris + semua kegiatan yang punya posko (urut tanggal mulai); bagian Final memakai snapshot-nya.
+export async function susunLaporanLengkap(sesi: Sesi, unitId: string | null): Promise<DataLaporanLengkap> {
+  const db = await createClient();
+  const { data: daftar } = await db.from("kegiatan").select("id").order("mulai");
+  const finalInv = await cariLaporanFinal("inventaris", null, unitId);
+  const inventaris = (finalInv?.snapshot as DataLaporanInventaris | undefined) ?? await susunLaporanInventaris(sesi, unitId);
+  const kegiatan: DataLaporanKegiatan[] = [];
+  for (const { id } of daftar ?? []) {
+    const f = await cariLaporanFinal("kegiatan", id, unitId);
+    const k = (f?.snapshot as DataLaporanKegiatan | undefined) ?? await susunLaporanKegiatan(sesi, id, unitId);
+    if (k && k.posko.length) kegiatan.push(k);
+  }
+  return { dibuat: new Date().toISOString(), cakupan: inventaris.cakupan, inventaris, kegiatan };
+}
+
+export type LaporanFinal ={ id: string; judul: string; snapshot: DataLaporan; difinalkan_nama: string | null; difinalkan_pada: string };
 
 export async function cariLaporanFinal(jenis: "kegiatan" | "inventaris", kegiatanId: string | null, unitId: string | null) {
   const db = await createClient();
@@ -114,9 +129,9 @@ export async function cariLaporanFinal(jenis: "kegiatan" | "inventaris", kegiata
 }
 
 // Tautan sementara foto untuk laporan (maks. 4 foto per posko)
-export async function tautanFotoLaporan(d: DataLaporan) {
-  if (d.jenis !== "kegiatan") return {};
-  const paths = d.posko.flatMap((p) => p.foto.slice(0, 4));
+export async function tautanFotoLaporan(d: DataLaporan | DataLaporanLengkap) {
+  const keg = "inventaris" in d ? d.kegiatan : d.jenis === "kegiatan" ? [d] : [];
+  const paths = keg.flatMap((k) => k.posko.flatMap((p) => p.foto.slice(0, 4)));
   if (!paths.length) return {};
   const db = await createClient();
   const { data } = await db.storage.from("dokumentasi").createSignedUrls(paths, 3600);
