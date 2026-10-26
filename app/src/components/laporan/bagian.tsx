@@ -87,12 +87,14 @@ export function Tren({ d }: { d: DataLaporanKegiatan }) {
 
 export function PetaLokasi({ d }: { d: DataLaporanKegiatan }) {
   const titik = d.posko.filter((p) => p.lat !== null && p.lng !== null).map((p) => ({
-    id: p.id, nama: p.nama, sub: p.provinsi, lat: p.lat!, lng: p.lng!, nilai: totalPosko(p), satuan: "orang pemanfaat", warna: "#c8452f",
+    // titik ukuran tetap seperti di Beranda (tidak membesar menurut jumlah pemanfaat)
+    id: p.id, nama: p.nama, sub: p.provinsi, lat: p.lat!, lng: p.lng!, nilai: totalPosko(p), satuan: "orang pemanfaat", warna: "#c8452f", jari: 4.5, ikutSkala: false,
   }));
   if (!titik.length) return null;
   return (
-    <Halaman judul="Peta Titik Lokasi" sub={`${angka(titik.length)} posko berkoordinat · besar titik sesuai jumlah pemanfaat`}>
-      <PetaTitik titik={titik} tinggi={480} judulSkala="Jumlah pemanfaat per posko (orang)" warnaSkala="#c8452f" />
+    <Halaman judul="Peta Titik Lokasi" sub={`${angka(titik.length)} posko berkoordinat`}>
+      <PetaTitik titik={titik} tinggi={480} judulSkala="Lokasi posko"
+        catatan={<span className="inline-flex items-center gap-1.5"><i className="inline-block size-2.5 rounded-full bg-[#c8452f]" />Posko · arahkan kursor ke titik untuk jumlah pemanfaat (orang)</span>} />
     </Halaman>
   );
 }
