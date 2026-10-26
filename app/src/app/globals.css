@@ -163,46 +163,15 @@ body {
   }
 }
 
-/* ===== Laporan: halaman 16:9 bergaya PDF sumber (docs/03, data/sumber/…Tanggap_Darurat.pdf) =====
-   Satu .hal = satu halaman 16in × 9in. Halaman cetak menampilkan ukuran asli (grafik mengukur lebar yang sama dengan PDF);
-   halaman Laporan menampilkannya diperkecil lewat .pratinjau (components/laporan/pratinjau.tsx). */
+/* ===== Laporan: halaman cetak 16:9 landscape (docs/03) ===== */
+.hal + .hal,
+.hal-pemisah + .hal {
+  margin-top: 12px;
+}
+/* Halaman cetak: selebar area cetak (16in − margin 1.1in) tanpa sidebar, agar grafik mengukur lebar yang sama dengan PDF */
 .lembar-cetak {
-  width: 16in;
+  width: 14.9in;
   margin: 0 auto;
-}
-.lembar-cetak,
-.pratinjau {
-  counter-reset: hal;
-}
-.lembar-cetak .hal,
-.pratinjau .hal {
-  position: relative;
-  width: 16in;
-  height: 9in;
-  box-sizing: border-box;
-  overflow: hidden;
-  counter-increment: hal;
-}
-.pratinjau .hal {
-  zoom: var(--skala, 0.6);
-}
-.lembar-cetak .aksi-laporan {
-  display: none;
-}
-.nomor-hal {
-  display: none;
-  position: absolute;
-  right: 48px;
-  bottom: 14px;
-  font-size: 13px;
-  color: #8c8c8c;
-}
-.lembar-cetak .nomor-hal,
-.pratinjau .nomor-hal {
-  display: block;
-}
-.nomor-hal::after {
-  content: counter(hal);
 }
 body.mode-cetak aside[aria-label="Menu"] {
   display: none;
@@ -215,7 +184,19 @@ body.mode-cetak main {
 }
 @page {
   size: 16in 9in;
-  margin: 0;
+  margin: 0.45in 0.55in 0.6in;
+  @bottom-right {
+    content: "Halaman " counter(page) " dari " counter(pages);
+    font-family: Poppins, sans-serif;
+    font-size: 9pt;
+    color: #6b7487;
+  }
+  @bottom-left {
+    content: "Tanggap Darurat DJCK · Modul Data Inventaris Peralatan dan Kendaraan Tanggap Darurat";
+    font-family: Poppins, sans-serif;
+    font-size: 9pt;
+    color: #6b7487;
+  }
 }
 @media print {
   body {
@@ -226,28 +207,37 @@ body.mode-cetak main {
   body > header,
   aside[aria-label="Menu"],
   .cetak-sembunyi,
-  .aksi-laporan,
   .leaflet-control-zoom,
   nextjs-portal {
     display: none !important;
   }
-  body > div,
-  .lembar-cetak {
+  body > div {
     display: block !important;
   }
   main {
     padding: 0 !important;
   }
-  .lembar-cetak .hal {
+  .hal {
+    break-before: page;
+    break-inside: avoid;
     border: 0 !important;
     border-radius: 0 !important;
+    padding: 0 !important;
     margin: 0 !important;
-    break-after: page;
+  }
+  .hal-padat {
+    break-inside: auto;
+  }
+  .hal-padat thead {
+    display: table-header-group;
+  }
+  .hal-padat tr {
     break-inside: avoid;
   }
-  /* tanpa halaman kosong setelah halaman terakhir */
-  .lembar-cetak > .hal:last-child {
-    break-after: auto;
+  .hal-sampul {
+    break-before: auto;
+    padding: 0.55in 0.65in !important;
+    min-height: 7.7in;
   }
 }
 
@@ -321,52 +311,4 @@ body.mode-cetak main {
 
 dialog.modal { margin: auto; width: min(560px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 12px; padding: 0; color: var(--fg); box-shadow: 0 20px 50px rgba(15, 42, 95, 0.25); }
 dialog.modal::backdrop { background: rgba(15, 42, 95, 0.4); }
-
-/* ----- Laporan bergaya PDF sumber (warna diambil dari PDF: hijau #518a05, biru garis #05578f, navy #203369/#002060) ----- */
-.hal-pdf { display: grid; grid-template-rows: auto minmax(0, 1fr); align-content: start; gap: 18px; background: #fff; color: #111; border: 1px solid var(--line); border-radius: 4px; padding: 22px 48px 40px; }
-/* Inventaris: kepala, tabel (mengisi sisa tinggi halaman seperti PDF sumber), keterangan satuan */
-.hal-inv { grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; padding-top: 18px; }
-.hal-inv .tabel-inv, .hal-inv .tabel-rekap-inv { height: 100%; }
-.judul-pdf { margin: 0; font-size: 27px; font-weight: 800; line-height: 1.15; text-transform: uppercase; color: #0d0d0d; }
-.garis-pdf { display: block; width: 150px; height: 6px; margin-left: 14px; background: #05578f; }
-.brief-pdf { margin: 0; padding-left: 30px; display: grid; gap: 10px; font-size: 17px; line-height: 1.5; text-align: justify; list-style: decimal; }
-.brief-pdf > li { padding-left: 6px; }
-.brief-sub { margin: 4px 0 0; padding-left: 26px; display: grid; gap: 1px; text-align: left; list-style: lower-alpha; }
-.brief-sub > li > span:first-child { display: inline-block; width: min(820px, 70%); }
-.brief-sub > li > span:last-child { white-space: nowrap; }
-.poin-pdf { margin: 0; padding-left: 22px; display: grid; gap: 4px; list-style: disc; font-size: 15.5px; line-height: 1.45; text-align: justify; }
-
-.tabel-pdf { width: 100%; border-collapse: collapse; font-size: 13.5px; color: #111; background: #fff; }
-.tabel-pdf th, .tabel-pdf td { border: 1px solid #3a3a3a; padding: 3px 6px; vertical-align: middle; }
-.tabel-pdf thead th { background: #518a05; color: #fff; font-weight: 700; text-align: center; line-height: 1.2; }
-.tabel-pdf th small { display: block; font-size: 10.5px; font-weight: 500; opacity: 0.9; }
-.tabel-pdf td.angka { text-align: right; font-variant-numeric: tabular-nums; }
-.tabel-pdf tr.total td { font-weight: 700; background: #eaf2df; }
-.tabel-pdf-rapat td { padding: 2px 6px; font-size: 12.5px; }
-
-.judul-inv { margin: 0; padding: 0 220px; text-align: center; font-size: 25px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.3; text-transform: uppercase; color: #1f2d4f; }
-.tabel-rekap-inv { width: 100%; border-collapse: collapse; font-size: 11.5px; color: #111; border: 2px solid #262626; }
-.tabel-rekap-inv th, .tabel-rekap-inv td { border: 1px solid #b7c9dc; padding: 0 6px; line-height: 14.5px; }
-.tabel-rekap-inv thead th { background: #cfe2f3; font-weight: 600; text-align: center; line-height: 1.2; padding: 10px 3px; border-bottom: 2px solid #262626; }
-.tabel-rekap-inv td.angka { text-align: right; font-variant-numeric: tabular-nums; }
-.tabel-rekap-inv tr.total td { background: #cfe2f3; font-weight: 700; text-align: center; line-height: 26px; border-top: 2px solid #262626; }
-.tabel-rekap-inv tr.total td.angka { text-align: right; }
-.pil-eksisting { display: inline-flex; align-items: center; gap: 28px; border: 3px solid #262626; border-radius: 999px; padding: 3px 4px 3px 26px; font-size: 18px; text-transform: uppercase; color: #222; }
-.pil-eksisting b { background: #233066; color: #fff; font-weight: 500; font-size: 20px; padding: 5px 20px; border-radius: 4px 999px 999px 4px; }
-.tabel-inv { width: 100%; border-collapse: collapse; font-size: 10.5px; color: #111; background: #ededed; border: 1.5px solid #1f2a4f; }
-.tabel-inv th, .tabel-inv td { border: 1px solid #1f2a4f; padding: 2px 4px; vertical-align: middle; }
-.tabel-inv thead th { background: #ededed; font-weight: 700; text-align: center; line-height: 1.15; }
-.tabel-inv th.judul-unit { background: #002060; color: #fff; font-size: 15px; padding: 4px; }
-.tabel-inv td.angka { text-align: right; font-variant-numeric: tabular-nums; }
-.tabel-inv td.ket { white-space: pre-line; font-size: 9.5px; line-height: 1.15; }
-.tabel-inv-lebar { font-size: 11px; }
-.tabel-inv-lebar td.ket { font-size: 10px; }
-
-.hal-gelap { background: #203369; color: #fff; }
-.hal-gelap > .pil-logo { position: absolute; top: 34px; right: 0; }
-.pil-logo { display: inline-flex; align-items: center; background: #fff; border-radius: 60px 0 0 60px; padding: 12px 34px; }
-.ornamen { position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: url(/laporan/ornamen-mudik.png) repeat-x left bottom / auto 110px; }
-.hal-sampul-keg .ornamen { height: 70px; background-size: auto 70px; }
-.hal-sampul-inv { background: #fafafa; border: 1px solid var(--line); }
-.hal-penutup { background: linear-gradient(#4c5b85 0 82%, #203368 82% 100%); }
 }

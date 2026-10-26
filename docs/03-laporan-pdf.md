@@ -26,10 +26,7 @@ Masukan rapat: output laporan **berbentuk seperti PDF sumber** (`data/sumber/Pen
 
 ## Format
 
-- Landscape **16:9** seperti PDF sumber, logo PU, nomor halaman, tanggal cetak.
-- **Keputusan 26 Okt 2026: tampilan mengikuti PDF sumber** (sebelumnya "gaya AVERA"): judul kapital tebal + garis biru `#05578f`, logo KEMENPU (dan logo Mudik untuk laporan Mudik) di kanan atas, kepala tabel hijau `#518a05`, grafik bergaya Excel (`#156082`/`#e97132`/`#4ea72e`), sampul biru tua dengan foto posko, pembatas "Dokumentasi Posko" dengan ornamen, halaman per posko (label hijau, 4 foto, grafik pria/wanita, "Dukungan Sarana Prasarana"), penutup "TERIMA KASIH". Inventaris: sampul abu muda dengan pita bawah, rekap berkepala biru muda `#cfe2f3`, per balai judul navy `#002060` (Depo Pusat satu halaman, balai lain dua per halaman).
-- Logo & ornamen di `app/public/laporan/` **diambil dari PDF sumber** (bukan dibuat ulang). Ganti berkasnya bila ada versi resmi beresolusi lebih tinggi.
-- Tetap mengikuti aturan tampilan wajib (CLAUDE.md): angka bersatuan (satuan ditulis di kepala kolom/keterangan), kolom angka rata kanan, tanpa persentase.
+- Landscape **16:9** seperti PDF sumber, logo PU, nomor halaman, tanggal cetak, gaya AVERA (bukan meniru warna hijau PDF).
 - Nama file otomatis, mis. `Laporan Akhir Mudik Lebaran 2026 - BPBPK Jambi.pdf`.
 - Setiap tabel juga bisa diunduh **Excel**.
 
