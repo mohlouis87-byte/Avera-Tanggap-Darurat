@@ -63,6 +63,42 @@ export function TombolFinal({ jenis, kegiatanId, unitId }: { jenis: "kegiatan" |
   );
 }
 
+// Unduh PDF langsung ke laptop: server membuat PDF (app/laporan/unduh/route.ts), browser menyimpannya sebagai berkas
+export function TombolUnduhPdf({ query, label }: { query: string; label: string }) {
+  const [sibuk, setSibuk] = useState(false);
+  const [pesan, setPesan] = useState<string | null>(null);
+
+  async function unduh() {
+    setSibuk(true);
+    setPesan(null);
+    try {
+      const r = await fetch(`/laporan/unduh?${query}`);
+      if (!r.ok) throw new Error(await r.text());
+      const berkas = await r.blob();
+      const cd = r.headers.get("Content-Disposition") ?? "";
+      const nama = decodeURIComponent(cd.match(/filename\*=UTF-8''([^;]+)/)?.[1] ?? "Laporan.pdf");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(berkas);
+      a.download = nama;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+      setPesan(`Tersimpan: ${nama}`);
+    } catch (e) {
+      setPesan(e instanceof Error ? e.message : "Gagal membuat PDF.");
+    } finally {
+      setSibuk(false);
+    }
+  }
+
+  return (
+    <span className="ml-auto inline-flex flex-wrap items-center justify-end gap-2">
+      {pesan && <span role="status" className="text-xs text-muted">{pesan}</span>}
+      {sibuk && <span role="status" className="text-xs text-muted">Menyiapkan PDF… biasanya ±1 menit, jangan tutup halaman ini.</span>}
+      <button type="button" className="btn btn-pri" onClick={unduh} disabled={sibuk}>{sibuk ? "Menyiapkan PDF…" : label}</button>
+    </span>
+  );
+}
+
 export function TombolCetak() {
   return <button type="button" className="btn btn-pri" onClick={() => window.print()}>Unduh PDF / Cetak</button>;
 }
