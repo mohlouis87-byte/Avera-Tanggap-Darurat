@@ -29,6 +29,10 @@ Masukan rapat: output laporan **berbentuk seperti PDF sumber** (`data/sumber/Pen
 - Landscape **16:9** seperti PDF sumber, logo PU, nomor halaman, tanggal cetak, gaya AVERA (bukan meniru warna hijau PDF).
 - Nama file otomatis, mis. `Laporan Akhir Mudik Lebaran 2026 - BPBPK Jambi.pdf`.
 - Setiap tabel juga bisa diunduh **Excel**.
+- **Export semua** (halaman Laporan): inventaris + semua kegiatan berdata posko dalam satu berkas, langsung terunduh.
+  - **PDF**: halaman `/laporan/cetak?j=semua` dicetak di server dengan browser headless (`app/laporan/unduh`).
+  - **PPT yang bisa diedit**: `lib/laporan-ppt.ts` (pptxgenjs) menyusun slide gaya AVERA — teks, tabel, dan grafik = objek PowerPoint asli; foto posko, ikon jenis, dan peta = gambar (`app/laporan/unduh-ppt`). Peta difoto dari halaman cetak.
+  - Browser server dicoba berurutan (`lib/browser-cetak.ts`): `PDF_BROWSER_PATH`, Chrome, lalu Edge; yang gagal diluncurkan dilewati.
 
 ## Cara membuat (bertahap)
 

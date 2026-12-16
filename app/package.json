@@ -15,11 +15,13 @@
     "@supabase/supabase-js": "2.118.0",
     "leaflet": "1.9.4",
     "next": "16.4.3",
+    "pptxgenjs": "^4.0.1",
     "puppeteer-core": "^24.43.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "recharts": "3.10.1",
     "server-only": "0.0.1",
+    "sharp": "^0.35.5",
     "write-excel-file": "4.1.1"
   },
   "devDependencies": {

@@ -39,6 +39,7 @@ async function Laporan({ sesi, searchParams }: { sesi: Sesi; searchParams: PageP
   const kurang = d && !final ? cekKelengkapan(d) : [];
   const bisaFinal = !final && (sesi.peran === "admin" || (sesi.peran === "operator" && Boolean(unitId)));
   const q = new URLSearchParams({ j: jenis, ...(kegId ? { k: kegId } : {}), ...(unitId && sesi.peran !== "operator" ? { u: unitId } : {}) });
+  const qSemua = new URLSearchParams({ j: "semua", ...(unitId && sesi.peran !== "operator" ? { u: unitId } : {}) }).toString();
 
   return (
     <>
@@ -66,7 +67,11 @@ async function Laporan({ sesi, searchParams }: { sesi: Sesi; searchParams: PageP
           )}
           <button type="submit" className="btn">Tampilkan</button>
           {/* Export gabungan: inventaris + semua kegiatan dalam satu PDF (seperti PDF sumber hal. 1 s.d. akhir), langsung terunduh */}
-          <TombolUnduhPdf label="Export semua ke PDF ⬇" query={new URLSearchParams({ j: "semua", ...(unitId && sesi.peran !== "operator" ? { u: unitId } : {}) }).toString()} />
+          <span className="ml-auto inline-flex flex-wrap items-center justify-end gap-2">
+            <TombolUnduhPdf label="Export semua ke PDF ⬇" query={qSemua} />
+            {/* PowerPoint yang bisa diedit (lib/laporan-ppt.ts) */}
+            <TombolUnduhPdf label="Export semua ke PPT ⬇" query={qSemua} alamat="/laporan/unduh-ppt" berkas="PPT" />
+          </span>
         </form>
 
         {d && (
