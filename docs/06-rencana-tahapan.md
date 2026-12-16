@@ -91,6 +91,7 @@ Kerjakan berurutan; tiap tahap diuji dan bisa didemokan sebelum lanjut.
 - Peta Beranda & Sarpras: titik depo berukuran tetap (sama dengan posko); depo tanpa unit tidak ditampilkan. Peta Sarpras memakai ikon jenis yang dipilih (polos, tanpa bingkai).
 - Kontrol sidebar ala Supabase (tombol di kiri bawah, layar ≥ 901px): Selalu terbuka | Ikon saja | Buka saat kursor di atas (melebar melayang tanpa menggeser isi). Pilihan diingat di browser (`localStorage avera_sidebar`). Ikon "N" mode lokal dipindah ke kanan bawah (`next.config.ts`).
 - **Export semua ke PPT** (16 Des 2026): PowerPoint 16:9 yang bisa diedit, isi sama dengan export PDF (diuji: 95 slide, ±28 MB, ±15 detik di versi jadi; dibuka di PowerPoint tanpa slide meluber).
+- **Update keamanan (16 Des 2026)**: Next.js 16.4.3 → **16.4.6** (7 celah moderate, mis. kebocoran cache antar pengguna), `puppeteer-core` 24 → 26, dan `npm audit fix` untuk paket alat bantu. Sisa 2 temuan `image-size` (lewat `pptxgenjs`, DoS saat membaca gambar JXL/HEIF/ICNS) dibiarkan: aplikasi hanya mengirim PNG/JPEG buatan sendiri, dan `pptxgenjs` belum mendukung versi tambalannya.
 - **Versi HP belum dikerjakan** (fokus desktop sampai disetujui pimpinan): HP membuka tampilan desktop apa adanya (`viewport` width=1280 di `app/layout.tsx`, diperkecil agar muat, bisa di-zoom). Untuk mulai versi HP: hapus ekspor `viewport` itu; tata letak responsif (strip menu, dsb.) masih ada di kode.
 
 ## Hal terbuka untuk didiskusikan dengan tim/pimpinan
