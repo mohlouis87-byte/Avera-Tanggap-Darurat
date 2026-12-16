@@ -103,6 +103,24 @@ const baris_total = (cells: Sel[]): Sel[] => cells.map((c) => ({ ...c, options: 
 
 const TABEL = { fontFace: FONT, color: W.fg, border: { type: "solid" as const, pt: 0.5, color: W.garis }, margin: 0.04 };
 
+// ===== Ikon jenis pada tabel =====
+// Sel tabel PowerPoint tidak bisa berisi gambar: ikon diletakkan tepat di atas sel. Karena itu tinggi baris
+// tabel yang memuat ikon ditetapkan (rowH), dan kolom ikon dihitung dari colW.
+type IkonJenis = Map<number, string | null>;
+const TINGGI_KEPALA_IKON = 0.85;
+const kepalaIkon = (teks: string): Sel =>
+  ({ text: teks, options: { bold: true, color: W.putih, fill: { color: W.navy2 }, align: "center", valign: "bottom", fontSize: 6.5 } });
+
+function ikonDiKepala(s: Slide, ikon: IkonJenis, jenisIds: number[], colW: number[], kolomAwal: number, y: number) {
+  let x = KIRI + colW.slice(0, kolomAwal).reduce((a, b) => a + b, 0);
+  jenisIds.forEach((id, k) => {
+    const w = colW[kolomAwal + k];
+    const png = ikon.get(id);
+    if (png) s.addImage({ data: png, x: x + (w - 0.4) / 2, y: y + 0.08, w: 0.4, h: 0.25 });
+    x += w;
+  });
+}
+
 // Bagi baris tabel ke beberapa slide (judul diulang dengan "(lanjutan)")
 function potong<T>(xs: T[], per: number) {
   return Array.from({ length: Math.max(1, Math.ceil(xs.length / per)) }, (_, i) => xs.slice(i * per, i * per + per));
@@ -133,9 +151,9 @@ const cakupanTeks = (c: { nama: string | null }) => (c.nama ? `Cakupan: ${c.nama
 
 // ===== Inventaris =====
 
-function rekapInventaris(pptx: PptxGenJS, d: DataLaporanInventaris) {
+function rekapInventaris(pptx: PptxGenJS, d: DataLaporanInventaris, ikon: IkonJenis) {
   const jenis = d.jenisSarpras;
-  const head: Sel[] = [kepala("No", "right"), kepala("Unit kerja"), ...jenis.map((j) => kepala(j.nama, "right")), kepala("Total", "right")];
+  const head: Sel[] = [kepala("No", "right"), kepala("Unit kerja"), ...jenis.map((j) => kepalaIkon(j.nama)), kepala("Total", "right")];
   const baris = d.unit.map((u, i) => {
     const n = jenis.map((j) => u.baris.find((b) => b.jenis_id === j.id)?.stok ?? 0);
     return [sel(i + 1, true), sel(u.nama), ...n.map((x) => sel(x || "–", true)), sel(n.reduce((a, b) => a + b, 0), true, true)];
@@ -148,25 +166,41 @@ function rekapInventaris(pptx: PptxGenJS, d: DataLaporanInventaris) {
       `${d.cakupan.nama ?? "Depo Pusat + 34 BPBPK"} · semua kolom jenis dalam satuan unit`);
     const rows: Sel[][] = [head, ...bs];
     if (i === halaman.length - 1 && d.unit.length > 1) rows.push(baris_total([sel(""), sel("Total"), ...total.map((t) => sel(t, true)), sel(total.reduce((a, b) => a + b, 0), true)]));
-    s.addTable(rows, { ...TABEL, x: KIRI, y: 1.35, w: ISI_W, colW, fontSize: 7.5, rowH: 0.27 });
+    s.addTable(rows, { ...TABEL, x: KIRI, y: 1.35, w: ISI_W, colW, fontSize: 7.5, rowH: [TINGGI_KEPALA_IKON, ...rows.slice(1).map(() => 0.26)] });
+    ikonDiKepala(s, ikon, jenis.map((j) => j.id), colW, 2, 1.35);
   });
 }
 
-function inventarisUnit(pptx: PptxGenJS, d: DataLaporanInventaris) {
+function inventarisUnit(pptx: PptxGenJS, d: DataLaporanInventaris, ikon: IkonJenis) {
   const jenis = new Map(d.jenisSarpras.map((j) => [j.id, j]));
+  // Kolom ke-2 kosong untuk ikon jenis
+  const colW = [0.35, 0.45, 1.7, 0.6, 0.85, 0.9, 0.6, 0.75, 0.75, ISI_W - 6.95];
+  const lebarKet = colW[9];
+  const Y = 1.3, KEPALA = 0.4;
+  // Tinggi baris ditetapkan dari jumlah baris keterangan (huruf 6 pt ≈ 0,1 in per baris) agar posisi ikon pas
+  const tinggi = (ket: string | null) => {
+    const baris = (ket ?? "").split("\n").reduce((a, l) => a + Math.max(1, Math.ceil(l.length / (lebarKet / 0.045))), 0);
+    return Math.max(0.27, baris * 0.1 + 0.07);
+  };
   for (const u of d.unit) {
     const s = slideIsi(pptx, u.nama, `Inventaris peralatan & kendaraan · ${u.wilayah} · satuan: unit`);
-    const head: Sel[] = ["No", "Jenis", "Stok", "Kantor/Depo", "Pinjam-Pakai", "Baik", "Rusak Ringan", "Rusak Berat", "Keterangan"]
-      .map((t, i) => kepala(t, i === 1 || i === 8 ? "left" : "right"));
+    const head: Sel[] = ["No", "", "Jenis", "Stok", "Kantor/Depo", "Pinjam-Pakai", "Baik", "Rusak Ringan", "Rusak Berat", "Keterangan"]
+      .map((t, i) => kepala(t, i === 2 || i === 9 ? "left" : "right"));
     const T = (k: "stok" | "di_depo" | "dipinjam" | "baik" | "rr" | "rb") => u.baris.reduce((a, b) => a + b[k], 0);
     const rows: Sel[][] = [head, ...u.baris.map((b, i) => [
-      sel(i + 1, true), sel(jenis.get(b.jenis_id)?.nama ?? String(b.jenis_id)), sel(b.stok, true, true), sel(b.di_depo, true), sel(b.dipinjam, true),
+      sel(i + 1, true), sel(""), sel(jenis.get(b.jenis_id)?.nama ?? String(b.jenis_id)), sel(b.stok, true, true), sel(b.di_depo, true), sel(b.dipinjam, true),
       sel(b.baik, true), sel(b.rr, true), sel(b.rb, true),
       { text: b.keterangan ?? "", options: { fontSize: 6, valign: "middle" } } satisfies Sel,
     ]),
-    baris_total([sel(""), sel("Total"), sel(T("stok"), true), sel(T("di_depo"), true), sel(T("dipinjam"), true), sel(T("baik"), true), sel(T("rr"), true), sel(T("rb"), true), sel("")])];
-    // Keterangan panjang (mis. Depo Pusat) membuat tabel tinggi: huruf & jarak dikecilkan agar tetap satu slide
-    s.addTable(rows, { ...TABEL, margin: 0.02, x: KIRI, y: 1.3, w: ISI_W, colW: [0.35, 2.1, 0.6, 0.85, 0.9, 0.6, 0.75, 0.75, ISI_W - 6.9], fontSize: 7.5, autoPage: true, autoPageRepeatHeader: true, autoPageSlideStartY: 1.3 });
+    baris_total([sel(""), sel(""), sel("Total"), sel(T("stok"), true), sel(T("di_depo"), true), sel(T("dipinjam"), true), sel(T("baik"), true), sel(T("rr"), true), sel(T("rb"), true), sel("")])];
+    const rowH = [KEPALA, ...u.baris.map((b) => tinggi(b.keterangan)), 0.27];
+    s.addTable(rows, { ...TABEL, margin: 0.02, x: KIRI, y: Y, w: ISI_W, colW, fontSize: 7.5, rowH });
+    let y = Y + KEPALA;
+    u.baris.forEach((b, i) => {
+      const png = ikon.get(b.jenis_id);
+      if (png) s.addImage({ data: png, x: KIRI + colW[0] + (colW[1] - 0.36) / 2, y: y + (rowH[i + 1] - 0.225) / 2, w: 0.36, h: 0.225 });
+      y += rowH[i + 1];
+    });
   }
 }
 
@@ -227,11 +261,11 @@ function petaSlide(pptx: PptxGenJS, d: DataLaporanKegiatan, peta: GambarPpt | un
   }
 }
 
-function dukunganProvinsiSlide(pptx: PptxGenJS, d: DataLaporanKegiatan) {
+function dukunganProvinsiSlide(pptx: PptxGenJS, d: DataLaporanKegiatan, ikon: IkonJenis) {
   const jenisDipakai = d.jenisSarpras.filter((j) => d.posko.some((p) => p.armada[j.id]));
   const prov = [...new Set(d.posko.map((p) => p.provinsi))].sort();
   if (!prov.length) return;
-  const head = [kepala("No", "right"), kepala("Provinsi"), kepala("Posko", "right"), ...jenisDipakai.map((j) => kepala(j.nama, "right")), kepala("Total", "right")];
+  const head = [kepala("No", "right"), kepala("Provinsi"), kepala("Posko", "right"), ...jenisDipakai.map((j) => kepalaIkon(j.nama)), kepala("Total", "right")];
   const baris = prov.map((pv, i) => {
     const ps = d.posko.filter((p) => p.provinsi === pv);
     return [sel(i + 1, true), sel(pv), sel(ps.length, true), ...jenisDipakai.map((j) => sel(ps.reduce((a, p) => a + (p.armada[j.id] ?? 0), 0) || "", true)), sel(ps.reduce((a, p) => a + unitPosko(p), 0), true, true)];
@@ -241,14 +275,16 @@ function dukunganProvinsiSlide(pptx: PptxGenJS, d: DataLaporanKegiatan) {
   const halaman = potong(baris, 14);
   halaman.forEach((bs, i) => {
     const s = slideIsi(pptx, `Dukungan Sarpras per Provinsi${halaman.length > 1 ? ` [${i + 1}]` : ""}`, "Satuan: unit (kecuali kolom Posko)");
-    s.addTable([head, ...bs, ...(i === halaman.length - 1 ? [total] : [])], { ...TABEL, x: KIRI, y: 1.35, w: ISI_W, colW, fontSize: 8.5, rowH: 0.34 });
+    const rows = [head, ...bs, ...(i === halaman.length - 1 ? [total] : [])];
+    s.addTable(rows, { ...TABEL, x: KIRI, y: 1.35, w: ISI_W, colW, fontSize: 8.5, rowH: [TINGGI_KEPALA_IKON, ...rows.slice(1).map(() => 0.33)] });
+    ikonDiKepala(s, ikon, jenisDipakai.map((j) => j.id), colW, 3, 1.35);
   });
 }
 
-function rekapTitikSlide(pptx: PptxGenJS, d: DataLaporanKegiatan) {
+function rekapTitikSlide(pptx: PptxGenJS, d: DataLaporanKegiatan, ikon: IkonJenis) {
   if (!d.posko.length) return;
   const jenisDipakai = d.jenisSarpras.filter((j) => d.posko.some((p) => p.armada[j.id]));
-  const head = [kepala("No", "right"), kepala("Provinsi"), kepala("Titik"), ...jenisDipakai.map((j) => kepala(j.nama, "right", 6.5)),
+  const head = [kepala("No", "right"), kepala("Provinsi"), kepala("Titik"), ...jenisDipakai.map((j) => kepalaIkon(j.nama)),
     kepala("Personil (orang)", "right", 6.5), kepala("Pria (orang)", "right", 6.5), kepala("Wanita (orang)", "right", 6.5), kepala("Pemanfaat (orang)", "right", 6.5), kepala("Unit kerja")];
   const baris = d.posko.map((p, i) => [sel(i + 1, true), sel(p.provinsi), sel(p.nama), ...jenisDipakai.map((j) => sel(p.armada[j.id] ?? "", true)),
     sel(p.personil, true), sel(p.pria, true), sel(p.wanita, true), sel(totalPosko(p), true, true), sel(p.unit_nama)]);
@@ -260,14 +296,17 @@ function rekapTitikSlide(pptx: PptxGenJS, d: DataLaporanKegiatan) {
   const halaman = potong(baris, 16);
   halaman.forEach((bs, i) => {
     const s = slideIsi(pptx, `Rekapitulasi Titik Dukungan${halaman.length > 1 ? ` [${i + 1}]` : ""}`, "Kolom jenis dalam satuan unit");
-    s.addTable([head, ...bs, ...(i === halaman.length - 1 ? [total] : [])], { ...TABEL, x: KIRI, y: 1.35, w: ISI_W, colW, fontSize: 7.5 });
+    const rows = [head, ...bs, ...(i === halaman.length - 1 ? [total] : [])];
+    // Hanya baris kepala yang tingginya ditetapkan (tempat ikon); baris isi boleh memanjang bila nama titik panjang
+    s.addTable(rows, { ...TABEL, x: KIRI, y: 1.35, w: ISI_W, colW, fontSize: 7.5, rowH: [TINGGI_KEPALA_IKON, ...rows.slice(1).map(() => 0.25)] });
+    ikonDiKepala(s, ikon, jenisDipakai.map((j) => j.id), colW, 3, 1.35);
   });
 }
 
-function rekapSarprasSlide(pptx: PptxGenJS, d: DataLaporanKegiatan) {
+function rekapSarprasSlide(pptx: PptxGenJS, d: DataLaporanKegiatan, ikon: IkonJenis) {
   if (!d.rekapSarpras.length) return;
   const jenis = d.jenisSarpras;
-  const head = [kepala("No", "right"), kepala("Unit kerja"), ...jenis.map((j) => kepala(j.nama, "right")), kepala("Total", "right")];
+  const head = [kepala("No", "right"), kepala("Unit kerja"), ...jenis.map((j) => kepalaIkon(j.nama)), kepala("Total", "right")];
   const baris = d.rekapSarpras.map((u, i) => {
     const n = jenis.map((j) => u.stok[j.id] ?? 0);
     return [sel(i + 1, true), sel(u.nama), ...n.map((x) => sel(x || "–", true)), sel(n.reduce((a, b) => a + b, 0), true, true)];
@@ -276,7 +315,8 @@ function rekapSarprasSlide(pptx: PptxGenJS, d: DataLaporanKegiatan) {
   const halaman = potong(baris, 18);
   halaman.forEach((bs, i) => {
     const s = slideIsi(pptx, `Rekapitulasi Sarpras per Unit Kerja${halaman.length > 1 ? ` [${i + 1}]` : ""}`, "Jumlah peralatan & kendaraan (unit) saat laporan dibuat");
-    s.addTable([head, ...bs], { ...TABEL, x: KIRI, y: 1.35, w: ISI_W, colW, fontSize: 7.5, rowH: 0.27 });
+    s.addTable([head, ...bs], { ...TABEL, x: KIRI, y: 1.35, w: ISI_W, colW, fontSize: 7.5, rowH: [TINGGI_KEPALA_IKON, ...bs.map(() => 0.26)] });
+    ikonDiKepala(s, ikon, jenis.map((j) => j.id), colW, 2, 1.35);
   });
 }
 
@@ -340,8 +380,11 @@ export async function buatPptLengkap(d: DataLaporanLengkap, urlFoto: Record<stri
     label: LABEL.produkResmi, judul: judulLengkap(d), kiri: cakupanTeks(d.cakupan), kanan: waktu,
     isi: [`Inventaris peralatan & kendaraan · ${fmt(d.inventaris.unit.length)} unit kerja`, ...d.kegiatan.map((k) => `${k.kegiatan.nama} · ${tglPanjang(k.kegiatan.mulai)} – ${tglPanjang(k.kegiatan.selesai)}`)],
   });
-  rekapInventaris(pptx, d.inventaris);
-  inventarisUnit(pptx, d.inventaris);
+  // Ikon tiap jenis (PNG) dipakai di kepala tabel & kolom jenis
+  const ikonJenis: IkonJenis = new Map();
+  for (const j of d.inventaris.jenisSarpras) ikonJenis.set(j.id, await ikonPng(j.ikon, ikon));
+  rekapInventaris(pptx, d.inventaris, ikonJenis);
+  inventarisUnit(pptx, d.inventaris, ikonJenis);
 
   // Gambar peta urut sesuai kegiatan yang punya posko berkoordinat (hanya kegiatan itu yang punya peta di halaman cetak)
   let iPeta = 0;
@@ -357,9 +400,9 @@ export async function buatPptLengkap(d: DataLaporanLengkap, urlFoto: Record<stri
     if (nasional) rekapHarianSlide(pptx, k);
     if (nasional) trenSlide(pptx, k);
     petaSlide(pptx, k, petaIni);
-    dukunganProvinsiSlide(pptx, k);
-    rekapTitikSlide(pptx, k);
-    rekapSarprasSlide(pptx, k);
+    dukunganProvinsiSlide(pptx, k, ikonJenis);
+    rekapTitikSlide(pptx, k, ikonJenis);
+    rekapSarprasSlide(pptx, k, ikonJenis);
     for (const p of k.posko) await poskoSlide(pptx, p, k, foto, ikon);
   }
 
